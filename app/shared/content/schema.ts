@@ -25,6 +25,8 @@ const requiredLocalizedText = z.strictObject({
 const imagePath = z
   .string()
   .trim()
+  // The editor at /admin stores uploads with a leading slash.
+  .overwrite((value) => value.replace(/^\/(?!\/)/, ""))
   .regex(
     /^(?:https:\/\/\S+|[a-z0-9][\w\-./]*\.(?:jpe?g|png|webp|avif))$/i,
     "Use a path inside public/ such as products/cup.jpg, or an https URL.",
@@ -120,7 +122,7 @@ export const settingsSchema = z.strictObject({
       (value) => value === "" || telegramUsername(value) !== null,
       "Use @username or https://t.me/username.",
     ),
-  address: text,
+  address: localizedText,
   hours: localizedText,
   phone: text,
   email: z.union([z.literal(""), z.email()]).default(""),

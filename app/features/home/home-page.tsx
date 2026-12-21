@@ -12,6 +12,7 @@ import { CuratedRibbon } from "./curated-ribbon";
 import { Hero } from "./hero";
 import { heroSlides } from "./hero-slides";
 import { HomeCategories } from "./home-categories";
+import { HomeSpace } from "./home-space";
 import { IntroArtwork } from "./intro-artwork";
 import { homeMessages } from "./messages";
 
@@ -87,7 +88,9 @@ export function HomePage() {
           </div>
           <JournalCards />
         </section>
-        <VisitSection />
+        <VisitSection>
+          <HomeSpace />
+        </VisitSection>
       </div>
     </>
   );

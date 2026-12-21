@@ -1,0 +1,21 @@
+{
+  "title": {
+    "ru": "Деревянный город",
+    "uz": "Yogʻoch shahar",
+    "en": "Wooden city"
+  },
+  "description": {
+    "ru": "Деревянные игрушки, вдохновлённые архитектурными образами Самарканда: дети создают собственные города, придумывают истории и знакомятся с архитектурой через игру. Ручная работа.",
+    "uz": "Samarqand meʼmoriy obrazlaridan ilhomlangan yogʻoch oʻyinchoqlar: bolalar oʻz shaharlarini quradi, hikoyalar oʻylab topadi va oʻyin orqali meʼmorchilik bilan tanishadi. Qoʻlda yasalgan.",
+    "en": "Wooden toys inspired by the architecture of Samarkand: children build their own cities, invent stories and meet architecture through play. Handmade."
+  },
+  "image": "products/wooden-city.jpg",
+  "category": "objects",
+  "price": 2000000,
+  "material": {
+    "ru": "Натуральное дерево",
+    "uz": "Tabiiy yogʻoch",
+    "en": "Natural wood"
+  },
+  "publishedAt": "2026-12-22"
+}

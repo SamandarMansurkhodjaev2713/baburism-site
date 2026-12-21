@@ -1,34 +1,44 @@
 [
   {
-    "id": "prints",
-    "title": { "ru": "Принты", "uz": "Printlar", "en": "Art prints" },
-    "description": { "ru": "Образ на бумаге", "uz": "Qogʻozdagi obraz", "en": "An image on paper" },
-    "image": "art/duality.jpg"
+    "id": "porcelain",
+    "title": {
+      "ru": "Фарфор",
+      "uz": "Chinni",
+      "en": "Porcelain"
+    },
+    "description": {
+      "ru": "Тарелки и сервизы",
+      "uz": "Likopchalar va servizlar",
+      "en": "Plates and tea sets"
+    },
+    "image": "products/bird-catchers-plate.jpg"
+  },
+  {
+    "id": "objects",
+    "title": {
+      "ru": "Предметы",
+      "uz": "Buyumlar",
+      "en": "Objects"
+    },
+    "description": {
+      "ru": "Текстиль, игры, канцелярия",
+      "uz": "Toʻqima, oʻyinlar, yozuv buyumlari",
+      "en": "Textile, play, stationery"
+    },
+    "image": "products/tauz-box.jpg"
   },
   {
     "id": "ceramics",
-    "title": { "ru": "Керамика и посуда", "uz": "Keramika va idishlar", "en": "Ceramics & tableware" },
-    "description": {
-      "ru": "Форма повседневного",
-      "uz": "Kundalik hayot shakli",
-      "en": "The shape of everyday life"
+    "title": {
+      "ru": "Керамика",
+      "uz": "Keramika",
+      "en": "Ceramics"
     },
-    "image": "art/pomegranate-feast.jpg"
-  },
-  {
-    "id": "clothing",
-    "title": { "ru": "Одежда", "uz": "Kiyim", "en": "Clothing" },
-    "description": { "ru": "Искусство в движении", "uz": "Harakatdagi sanʼat", "en": "Art in motion" },
-    "image": "art/fruit.jpg"
-  },
-  {
-    "id": "accessories",
-    "title": { "ru": "Аксессуары и декор", "uz": "Aksessuarlar va dekor", "en": "Accessories & objects" },
     "description": {
-      "ru": "Детали личного пространства",
-      "uz": "Shaxsiy makon detallari",
-      "en": "Details of a personal space"
+      "ru": "Вазы и формы",
+      "uz": "Guldonlar va shakllar",
+      "en": "Vases and forms"
     },
-    "image": "art/black-river.jpg"
+    "image": "products/ceramic-vases.jpg"
   }
 ]

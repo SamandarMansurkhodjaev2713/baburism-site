@@ -543,7 +543,7 @@
 /* Category selection: visible wrapping choices on desktop, a complete list on phones. */
 .catalog-category-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 12px;
   margin-bottom: 40px;
 }
@@ -829,7 +829,12 @@
 }
 @media (min-width: 1001px) and (max-width: 1250px) {
   .catalog-category-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .catalog-category-tabs > button {
+    gap: 8px;
+    padding-inline: 8px;
+    font-size: 18px;
   }
 }
 @media (max-width: 1000px) {

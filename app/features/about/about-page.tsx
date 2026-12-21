@@ -16,14 +16,14 @@ const ARTIST_BIOGRAPHY = "https://en.baburism.uz/about";
 
 const messages = {
   title: {
-    ru: "Пространство\nБабура Исмаилова",
+    ru: "Пространство\nБобура Исмоилова",
     uz: "Bobur Ismoilov\nmakoni",
-    en: "The space of\nBabur Ismailov",
+    en: "The space of\nBobur Ismoilov",
   },
   intro: {
-    ru: "Baburism знакомит с художественным миром Бабура Исмаилова. Здесь можно рассмотреть произведения, прочитать опубликованные интервью и узнать о замысле пространства.",
-    uz: "Baburism Bobur Ismoilovning badiiy olami bilan tanishtiradi. Bu yerda asarlarni tomosha qilish, eʼlon qilingan intervyularda rassomning fikrlari bilan tanishish va makon gʻoyasi haqida bilish mumkin.",
-    en: "Baburism introduces the artistic world of Babur Ismailov. Explore his works, read published interviews and discover the idea behind the space.",
+    ru: "Boburism знакомит с художественным миром Бобура Исмоилова. Здесь можно рассмотреть произведения, прочитать опубликованные интервью и узнать о замысле пространства.",
+    uz: "Boburism Bobur Ismoilovning badiiy olami bilan tanishtiradi. Bu yerda asarlarni tomosha qilish, eʼlon qilingan intervyularda rassomning fikrlari bilan tanishish va makon gʻoyasi haqida bilish mumkin.",
+    en: "Boburism introduces the artistic world of Bobur Ismoilov. Explore his works, read published interviews and discover the idea behind the space.",
   },
   viewSpace: { ru: "Рассмотреть пространство", uz: "Makonni koʻrish", en: "View the space" },
   onThisPage: { ru: "На этой странице", uz: "Shu sahifada", en: "On this page" },
@@ -44,9 +44,9 @@ const messages = {
     en: "A work can hold more than one interpretation. There is room for yours.",
   },
   artistBio: {
-    ru: "Бабур Исмаилов родился в Ташкенте в 1973 году. Его работа охватывает живопись, театральную сценографию, кино и книжную графику.",
+    ru: "Бобур Исмоилов родился в Ташкенте в 1973 году. Его работа охватывает живопись, театральную сценографию, кино и книжную графику.",
     uz: "Bobur Ismoilov 1973-yilda Toshkentda tugʻilgan. Uning ijodi rangtasvir, teatr sahnasi bezagi, kino va kitob grafikasini qamrab oladi.",
-    en: "Babur Ismailov was born in Tashkent in 1973. His practice spans painting, stage design, cinema and book illustration.",
+    en: "Bobur Ismoilov was born in Tashkent in 1973. His practice spans painting, stage design, cinema and book illustration.",
   },
   artistInterviews: {
     ru: "В опубликованных интервью художник рассказывает о живописи, театре и работе с мастерами. Эти разговоры помогают познакомиться с его взглядом на искусство.",
@@ -64,9 +64,9 @@ const messages = {
     en: "From painting\nto object",
   },
   collectionBody: {
-    ru: "В основе предметной коллекции лежат произведения Бабура Исмаилова. У каждой вещи будет своя связь с картиной: через образ, цвет или деталь.",
+    ru: "В основе предметной коллекции лежат произведения Бобура Исмоилова. У каждой вещи будет своя связь с картиной: через образ, цвет или деталь.",
     uz: "Buyumlar kolleksiyasining asosida Bobur Ismoilov asarlari yotadi. Har bir buyum tasvir, rang yoki detal orqali kartina bilan oʻziga xos aloqaga ega boʻladi.",
-    en: "The collection begins with Babur Ismailov’s paintings. Each object will have its own connection to a work through an image, a colour or a detail.",
+    en: "The collection begins with Bobur Ismoilov’s paintings. Each object will have its own connection to a work through an image, a colour or a detail.",
   },
   aboutCollection: {
     ru: "О предметной коллекции",
@@ -227,7 +227,7 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-      <VisitSection showGallery={false} />
+      <VisitSection />
     </>
   );
 }

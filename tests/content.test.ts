@@ -32,7 +32,7 @@ function raw(overrides: Partial<RawContent> = {}): RawContent {
 describe("parseContent", () => {
   it("accepts the shipped settings and categories", () => {
     const content = parseContent(raw());
-    expect(content.categories).toHaveLength(4);
+    expect(content.categories).toHaveLength(3);
     expect(content.products).toEqual([]);
   });
 
@@ -160,7 +160,7 @@ describe("contact form", () => {
   it("composes the chat message with the subject when asking about an object", () => {
     const draft = { name: "Ann", contact: "a@b.co", message: "Is it available?" };
     expect(composeContactMessage(draft, "en", "Cup [cup]")).toBe(
-      "Hello! I am writing from the Baburism website.\nObject: Cup [cup]\n\nIs it available?\n\nName: Ann\nContact: a@b.co",
+      "Hello! I am writing from the Boburism website.\nObject: Cup [cup]\n\nIs it available?\n\nName: Ann\nContact: a@b.co",
     );
     expect(composeContactMessage(draft, "ru")).not.toContain("Предмет");
   });

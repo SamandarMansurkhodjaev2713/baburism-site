@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Тарелка «Tea with lemon»",
+    "uz": "«Tea with lemon» likopchasi",
+    "en": "“Tea with lemon” plate"
+  },
+  "description": {
+    "ru": "Декоративная тарелка по мотивам картины Бобура Исмоилова «Tea with lemon».",
+    "uz": "Bobur Ismoilovning «Tea with lemon» asari asosidagi bezak likopchasi.",
+    "en": "A decorative plate after Bobur Ismoilov’s painting “Tea with lemon”."
+  },
+  "image": "products/tea-with-lemon-plate.jpg",
+  "category": "porcelain",
+  "price": 600000,
+  "publishedAt": "2026-12-22"
+}

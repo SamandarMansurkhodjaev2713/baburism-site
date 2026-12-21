@@ -1,0 +1,21 @@
+{
+  "title": {
+    "ru": "Деревянный пазл «Letter»",
+    "uz": "«Letter» yogʻoch pazli",
+    "en": "“Letter” wooden puzzle"
+  },
+  "description": {
+    "ru": "Деревянный пазл по мотивам картины Бобура Исмоилова «Letter».",
+    "uz": "Bobur Ismoilovning «Letter» asari asosidagi yogʻoch pazl.",
+    "en": "A wooden puzzle after Bobur Ismoilov’s painting “Letter”."
+  },
+  "image": "products/letter-puzzle.jpg",
+  "category": "objects",
+  "price": 500000,
+  "material": {
+    "ru": "Дерево",
+    "uz": "Yogʻoch",
+    "en": "Wood"
+  },
+  "publishedAt": "2026-12-22"
+}

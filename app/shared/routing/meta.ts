@@ -2,19 +2,19 @@ import type { MetaDescriptor } from "react-router";
 import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale, type Localized } from "../i18n/locale";
 import { absoluteAsset, absoluteUrl } from "./urls";
 
-const SITE_NAME = "Baburism";
+const SITE_NAME = "Boburism";
 const DEFAULT_IMAGE = "art/samarkand-darboza.jpg";
 
 const HOME_TITLE: Localized = {
-  ru: "Baburism · Пространство Бабура Исмаилова",
-  uz: "Baburism · Bobur Ismoilov makoni",
-  en: "Baburism · The space of Babur Ismailov",
+  ru: "Boburism · Пространство Бобура Исмоилова",
+  uz: "Boburism · Bobur Ismoilov makoni",
+  en: "Boburism · The space of Bobur Ismoilov",
 };
 
 const DEFAULT_DESCRIPTION: Localized = {
-  ru: "Произведения Бабура Исмаилова, истории образов и замысел пространства Baburism в Ташкенте.",
-  uz: "Bobur Ismoilov asarlari, obrazlar tarixi va Toshkentdagi Baburism makoni gʻoyasi.",
-  en: "Artworks by Babur Ismailov, stories behind the imagery and the idea of the Baburism space in Tashkent.",
+  ru: "Произведения Бобура Исмоилова, истории образов и замысел пространства Boburism в Ташкенте.",
+  uz: "Bobur Ismoilov asarlari, obrazlar tarixi va Toshkentdagi Boburism makoni gʻoyasi.",
+  en: "Artworks by Bobur Ismoilov, stories behind the imagery and the idea of the Boburism space in Tashkent.",
 };
 
 export const PAGE_TITLES = {

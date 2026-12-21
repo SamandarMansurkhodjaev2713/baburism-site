@@ -1,4 +1,5 @@
 import { settings } from "~/shared/content";
+import { BrandLogo } from "~/shared/ui/brand-logo";
 import { useHydrated } from "~/shared/hooks/use-hydrated";
 import { scrollToTop } from "~/shared/dom";
 import { LOCALES, type Locale } from "~/shared/i18n/locale";
@@ -22,7 +23,9 @@ export function SiteFooter({ onLanguageChange }: { onLanguageChange: (locale: Lo
   return (
     <footer className="footer" inert={modalOpen}>
       <div className="footer-top">
-        <SiteLink className="wordmark">baburism</SiteLink>
+        <SiteLink className="wordmark">
+          <BrandLogo />
+        </SiteLink>
         <p>
           {t(common.spaceLine)}
           <br />
@@ -60,7 +63,7 @@ export function SiteFooter({ onLanguageChange }: { onLanguageChange: (locale: Lo
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {year} Baburism</span>
+        <span>© {year} Boburism</span>
         <SiteLink to="privacy">{t(common.privacy)}</SiteLink>
         <div className="footer-languages">
           {LOCALES.map((code) => (

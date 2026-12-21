@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Блокнот BOBURISM",
+    "uz": "BOBURISM bloknoti",
+    "en": "BOBURISM notebook"
+  },
+  "description": {
+    "ru": "Блокнот из коллекции BOBURISM по мотивам произведений Бобура Исмоилова.",
+    "uz": "Bobur Ismoilov asarlari asosidagi BOBURISM toʻplami bloknoti.",
+    "en": "A notebook from the BOBURISM collection, after Bobur Ismoilov’s works."
+  },
+  "image": "products/notebook.jpg",
+  "category": "objects",
+  "price": 60000,
+  "publishedAt": "2026-12-22"
+}

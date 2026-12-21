@@ -63,7 +63,7 @@ export function Hero({ slides, index, onChange }: HeroProps) {
     <section
       ref={heroRef}
       className="art-hero"
-      data-chapter="Baburism"
+      data-chapter="Boburism"
       onFocusCapture={(event) => rotation.setKeyboardFocus(event.target.matches(":focus-visible"))}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) rotation.setKeyboardFocus(false);
@@ -112,7 +112,7 @@ export function Hero({ slides, index, onChange }: HeroProps) {
       <div className="art-hero-body">
         <div className="art-hero-copy">
           <div className="art-hero-desktop-text">
-            <h1>Baburism</h1>
+            <h1>Boburism</h1>
             <p className="hero-desktop-lead">{t(homeMessages.heroLead)}</p>
             <p>{t(homeMessages.heroDescription)}</p>
           </div>

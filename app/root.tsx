@@ -13,6 +13,7 @@ import type { Route } from "./+types/root";
 import { NotFoundPage } from "./features/layout/not-found-page";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "./shared/i18n/locale";
 import { publicAsset } from "./shared/routing/urls";
+import brandLogo from "./assets/brand/logo.png?url";
 import onestFont from "./assets/fonts/Onest-Variable.woff2?url";
 // Order matters: later sheets refine earlier ones.
 import "./styles/base.css";
@@ -22,9 +23,11 @@ import "./styles/collection-refinement.css";
 import "./styles/catalogue-studio.css";
 import "./styles/inner-pages.css";
 import "./styles/artwork-explorer.css";
+import "./styles/motion.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: publicAsset("favicon.svg") },
+  { rel: "preload", href: brandLogo, as: "image", crossOrigin: "anonymous" },
   // The first paint uses Onest; preloading avoids a font swap flash.
   { rel: "preload", href: onestFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];

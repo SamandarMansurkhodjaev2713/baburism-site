@@ -8,7 +8,7 @@ import { useLanguageSwitch } from "./language";
 import { Lightbox } from "./lightbox";
 import { MainMenu } from "./main-menu";
 import { layoutMessages } from "./messages";
-import { useEditorialMotion } from "./motion";
+import { useArrivals, useEditorialMotion, useImageFades } from "./motion";
 import { ShellProvider, useShell, type PageId } from "./shell-context";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -41,6 +41,8 @@ function ShellFrame({ detectLanguage, children }: { detectLanguage: boolean; chi
   const languagePicker = useRef<HTMLDivElement>(null);
   const changeLanguage = useLanguageSwitch(locale, languagePicker, detectLanguage);
   useEditorialMotion(pathname);
+  useArrivals();
+  useImageFades();
 
   const className = ["baburism", page === "home" && "is-home", SHOP_PAGES.has(page) && "is-shop"]
     .filter(Boolean)

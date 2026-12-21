@@ -2,11 +2,11 @@ import type { Localized } from "./locale";
 
 /** Texts shared by several sections of the site. */
 export const common = {
-  artistName: { ru: "Бабур Исмаилов", uz: "Bobur Ismoilov", en: "Babur Ismailov" },
+  artistName: { ru: "Бобур Исмоилов", uz: "Bobur Ismoilov", en: "Bobur Ismoilov" },
   spaceLine: {
-    ru: "Пространство художника Бабура Исмаилова",
+    ru: "Пространство художника Бобура Исмоилова",
     uz: "Rassom Bobur Ismoilov makoni",
-    en: "The space of artist Babur Ismailov",
+    en: "The space of artist Bobur Ismoilov",
   },
   location: { ru: "Ташкент, Узбекистан", uz: "Toshkent, Oʻzbekiston", en: "Tashkent, Uzbekistan" },
   home: { ru: "Главная", uz: "Bosh sahifa", en: "Home" },
@@ -38,6 +38,6 @@ export const common = {
   },
   allStories: { ru: "Все материалы", uz: "Barcha materiallar", en: "All stories" },
   openCatalogue: { ru: "Открыть каталог", uz: "Katalogni ochish", en: "Open catalogue" },
-  spaceName: { ru: "Пространство Baburism", uz: "Baburism makoni", en: "The Baburism space" },
+  spaceName: { ru: "Пространство Boburism", uz: "Boburism makoni", en: "The Boburism space" },
   viewSpacePhoto: { ru: "Рассмотреть фото пространства", uz: "Makon suratini koʻrish", en: "View the space" },
 } as const satisfies Record<string, Localized>;

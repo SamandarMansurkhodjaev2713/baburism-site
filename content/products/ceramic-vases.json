@@ -1,0 +1,15 @@
+{
+  "title": {
+    "ru": "Керамические вазы",
+    "uz": "Sopol guldonlar",
+    "en": "Ceramic vases"
+  },
+  "description": {
+    "ru": "Коллекция керамических ваз, в которых художественный мир Бобура Исмоилова находит новое воплощение.",
+    "uz": "Bobur Ismoilovning badiiy olami yangicha talqin topgan sopol guldonlar toʻplami.",
+    "en": "A collection of ceramic vases that give Bobur Ismoilov’s artistic world a new form."
+  },
+  "image": "products/ceramic-vases.jpg",
+  "category": "ceramics",
+  "publishedAt": "2026-12-22"
+}

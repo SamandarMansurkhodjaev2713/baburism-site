@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { getArtwork, type ArtworkSlug } from "~/shared/content/artworks";
+import { BrandLogo } from "~/shared/ui/brand-logo";
 import { useModalBehaviour } from "~/shared/hooks/use-modal-behaviour";
 import { LOCALES, type Locale, type Localized } from "~/shared/i18n/locale";
 import { useLocale } from "~/shared/i18n/locale-context";
@@ -80,7 +81,9 @@ export function MainMenu({ onLanguageChange }: { onLanguageChange: (locale: Loca
       ref={container}
     >
       <div className="menu-top">
-        <SiteLink className="wordmark">baburism</SiteLink>
+        <SiteLink className="wordmark">
+          <BrandLogo />
+        </SiteLink>
         <button onClick={closeMenu} className="menu-close">
           {t(common.close)}
           <CloseIcon />

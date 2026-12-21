@@ -12,10 +12,12 @@ type SiteLinkProps = {
   className?: string;
   "aria-label"?: string;
   "aria-current"?: "page" | "true";
+  /** Runs before a plain left-click navigation, e.g. to name an image that should travel to the next page. */
+  onNavigate?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
 /** Client-side link within the current language. Following a link to the current page scrolls to its top. */
-export function SiteLink({ to = "", children, className, ...aria }: SiteLinkProps) {
+export function SiteLink({ to = "", children, className, onNavigate, ...aria }: SiteLinkProps) {
   const { locale } = useLocale();
   const { closeMenu } = useShell();
   const location = useLocation();
@@ -27,11 +29,13 @@ export function SiteLink({ to = "", children, className, ...aria }: SiteLinkProp
     if (target === location.pathname + location.search + location.hash) {
       event.preventDefault();
       scrollToTop();
+      return;
     }
+    onNavigate?.(event);
   };
 
   return (
-    <Link {...aria} to={target} className={className} onClick={handleClick}>
+    <Link {...aria} to={target} className={className} onClick={handleClick} viewTransition>
       {children}
     </Link>
   );

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { Locale, Localized } from "~/shared/i18n/locale";
+import { BrandLogo } from "~/shared/ui/brand-logo";
 import { localePath } from "~/shared/routing/urls";
 import { ArrowIcon } from "~/shared/ui/icons";
 
@@ -32,7 +33,7 @@ export function NotFoundPage({
   return (
     <main className="not-found-page" lang={locale}>
       <Link to={home} className="wordmark">
-        baburism
+        <BrandLogo />
       </Link>
       {notFound && <p className="not-found-code">404</p>}
       <h1>{(notFound ? messages.notFoundTitle : messages.errorTitle)[locale]}</h1>

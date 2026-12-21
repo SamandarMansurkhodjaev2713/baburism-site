@@ -9,7 +9,7 @@ export const STOCK_NAMES = {
 } as const satisfies Record<StockState, Localized>;
 
 export const SORT_NAMES = {
-  selected: { ru: "Выбор Baburism", uz: "Baburism tanlovi", en: "Curated first" },
+  selected: { ru: "Выбор Boburism", uz: "Boburism tanlovi", en: "Curated first" },
   title: { ru: "По названию", uz: "Nomi boʻyicha", en: "By name" },
   "price-up": { ru: "Сначала дешевле", uz: "Avval arzonroq", en: "Price: low to high" },
   "price-down": { ru: "Сначала дороже", uz: "Avval qimmatroq", en: "Price: high to low" },
@@ -59,14 +59,14 @@ export const catalogueMessages = {
     en: "The collection is taking shape",
   },
   comingBody: {
-    ru: "Предметы ещё не опубликованы. Познакомьтесь с произведениями, из которых начинается Baburism.",
-    uz: "Buyumlar hali eʼlon qilinmagan. Baburism boshlangan asarlar bilan tanishing.",
-    en: "Objects have not been published yet. Discover the artworks at the beginning of Baburism.",
+    ru: "Предметы ещё не опубликованы. Познакомьтесь с произведениями, из которых начинается Boburism.",
+    uz: "Buyumlar hali eʼlon qilinmagan. Boburism boshlangan asarlar bilan tanishing.",
+    en: "Objects have not been published yet. Discover the artworks at the beginning of Boburism.",
   },
   comingArtwork: {
-    ru: "Дуальность, Бабур Исмаилов",
+    ru: "Дуальность, Бобур Исмоилов",
     uz: "Ikkiyoqlamalik, Bobur Ismoilov",
-    en: "Duality, Babur Ismailov",
+    en: "Duality, Bobur Ismoilov",
   },
   exploreArtworks: { ru: "Смотреть произведения", uz: "Asarlarni koʻrish", en: "Explore artworks" },
   noResults: { ru: "Пока ничего не нашлось", uz: "Hozircha hech narsa topilmadi", en: "No objects found" },

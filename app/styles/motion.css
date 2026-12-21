@@ -1,0 +1,215 @@
+/*
+ * Motion layer. The site reads like an examination table: objects are set down, sheets of paper
+ * settle, pictures are lifted closer. Movement is slow to start and soft to land, never bounces
+ * content around, and every element is complete without it. Reduced motion removes all of it.
+ */
+
+:root {
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---------- Page to page: the old sheet fades, the new one settles from slightly below ---------- */
+
+@view-transition {
+  navigation: none;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+/* Over the lightbox the header is covered; it must not float above the opening picture. */
+html[data-transition="lightbox"] .site-header {
+  view-transition-name: none;
+}
+
+::view-transition-old(root) {
+  animation: page-leave 0.2s var(--ease-leave) both;
+}
+::view-transition-new(root) {
+  animation: page-arrive 0.52s var(--ease-arrive) both;
+}
+::view-transition-group(site-header) {
+  animation: none;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* A product picture travels from its catalogue card to the product page. */
+.shop-product-picture img {
+  view-transition-name: product-picture;
+}
+::view-transition-group(product-picture) {
+  animation-duration: 0.62s;
+  animation-timing-function: var(--ease-arrive);
+}
+::view-transition-old(product-picture),
+::view-transition-new(product-picture) {
+  animation-duration: 0.4s;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Lightbox: the picture grows out of its place on the page and returns there ---------- */
+
+.lightbox-stage img {
+  view-transition-name: lightbox-image;
+}
+html[data-transition="lightbox"]::view-transition-old(root) {
+  animation: page-leave 0.28s ease both;
+}
+html[data-transition="lightbox"]::view-transition-new(root) {
+  animation: lightbox-ground 0.36s ease both;
+}
+::view-transition-group(lightbox-image) {
+  animation-duration: 0.56s;
+  animation-timing-function: var(--ease-arrive);
+}
+::view-transition-old(lightbox-image),
+::view-transition-new(lightbox-image) {
+  height: 100%;
+  object-fit: cover;
+}
+html[data-transition="lightbox"] .lightbox,
+html[data-transition="lightbox"] .lightbox-stage img {
+  animation: none;
+}
+
+@keyframes lightbox-ground {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Images fade in from their paper ground instead of painting in strips ---------- */
+
+img.media-fade {
+  transition:
+    opacity 0.7s var(--ease-arrive),
+    filter 0.9s var(--ease-arrive);
+}
+img.media-fade.is-pending {
+  opacity: 0;
+  filter: blur(6px);
+}
+
+/* ---------- Objects: a slow lift on hover, a closer look without leaving the card ---------- */
+
+.shop-card-image img {
+  transition: transform 0.8s var(--ease-arrive);
+}
+.shop-card-image:hover img {
+  transform: translateY(-4px) scale(1.035);
+}
+.shop-card-info h2 {
+  transition: color 0.25s ease;
+}
+.shop-card-info:hover h2 {
+  color: var(--rust, #985538);
+}
+
+/* ---------- Space photos drift a little inside their frames while the page scrolls ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 701px) {
+    .space-gallery img {
+      animation: space-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      scale: 1.08;
+    }
+    .space-gallery > button:hover img {
+      scale: 1.11;
+    }
+  }
+}
+
+/* ---------- Entering the hall: the doorway widens and the lights come up with the scroll ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-space-hall {
+      view-timeline: --hall block;
+      animation: hall-doorway linear both;
+      animation-timeline: --hall;
+      animation-range: entry 10% cover 48%;
+    }
+    .home-space-hall::after {
+      animation: hall-lights linear both;
+      animation-timeline: --hall;
+      animation-range: entry 30% cover 52%;
+    }
+    .home-space-hall img {
+      animation: hall-approach linear both;
+      animation-timeline: --hall;
+      animation-range: entry 10% cover 60%;
+    }
+  }
+}
+@keyframes hall-doorway {
+  from {
+    clip-path: inset(9% 27% 0 27%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes hall-lights {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hall-approach {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes space-drift {
+  from {
+    translate: 0 -3.5%;
+  }
+  to {
+    translate: 0 3.5%;
+  }
+}
+
+/* ---------- Reduced motion: every state arrives at once ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  img.media-fade,
+  .shop-card-image img,
+  .space-gallery img {
+    transition: none !important;
+  }
+  img.media-fade.is-pending {
+    opacity: 1;
+    filter: none;
+  }
+  .shop-card-image:hover img,
+  .space-gallery > button:hover img {
+    transform: none;
+    scale: none;
+  }
+}

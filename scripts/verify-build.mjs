@@ -34,7 +34,7 @@ const actual = new Set(prerenderedRoutes());
 for (const route of expected) check(actual.has(route), `Missing page: /${route}`);
 for (const route of actual) check(expected.has(route), `Unexpected page: /${route}`);
 
-for (const file of ["404.html", ".nojekyll", "favicon.svg"]) {
+for (const file of ["404.html", ".nojekyll", "favicon.svg", "admin/index.html", "admin/config.yml"]) {
   check(existsSync(join(OUTPUT_DIR, file)), `Missing file: ${file}`);
 }
 check(

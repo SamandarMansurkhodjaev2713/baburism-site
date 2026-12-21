@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Скатерть «Искусство за вашим столом»",
+    "uz": "«Dasturxoningizdagi sanʼat» dasturxoni",
+    "en": "“Art at your table” tablecloth"
+  },
+  "description": {
+    "ru": "Текстильная скатерть по мотивам творчества Бобура Исмоилова, которая дополняет эстетику вашего дома и становится художественным акцентом в интерьере.",
+    "uz": "Bobur Ismoilov ijodi asosidagi toʻqima dasturxon: uyingiz estetikasini toʻldiradi va interyerda badiiy urgʻuga aylanadi.",
+    "en": "A textile tablecloth after Bobur Ismoilov’s art that completes the look of your home and becomes an artistic accent."
+  },
+  "image": "products/tablecloth.jpg",
+  "category": "objects",
+  "price": 500000,
+  "publishedAt": "2026-12-22"
+}

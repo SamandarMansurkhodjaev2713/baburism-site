@@ -2,7 +2,7 @@ import type { Localized } from "~/shared/i18n/locale";
 
 export const layoutMessages = {
   skipToContent: { ru: "Перейти к содержанию", uz: "Asosiy mazmunga oʻtish", en: "Skip to content" },
-  homeLink: { ru: "Baburism, главная", uz: "Baburism, bosh sahifa", en: "Baburism, home" },
+  homeLink: { ru: "Boburism, главная", uz: "Boburism, bosh sahifa", en: "Boburism, home" },
   mainNavigation: { ru: "Основная навигация", uz: "Asosiy navigatsiya", en: "Main navigation" },
   exploreSpace: { ru: "Исследуйте пространство", uz: "Makon bilan tanishing", en: "Explore the space" },
   journalMenu: { ru: "Journal", uz: "Journal", en: "Journal" },
@@ -14,9 +14,9 @@ export const layoutMessages = {
 /** Menu entries: a route, a painting that previews it, and a short description. */
 export const menuDescriptions = {
   home: {
-    ru: "Художественный мир Бабура Исмаилова",
+    ru: "Художественный мир Бобура Исмоилова",
     uz: "Bobur Ismoilovning badiiy olami",
-    en: "The artistic world of Babur Ismailov",
+    en: "The artistic world of Bobur Ismoilov",
   },
   about: {
     ru: "Идея, художник и пространство",

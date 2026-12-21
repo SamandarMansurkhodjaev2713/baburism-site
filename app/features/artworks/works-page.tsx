@@ -22,9 +22,9 @@ const WORKS_ORDER: readonly ArtworkSlug[] = [
 const messages = {
   title: { ru: "Произведения", uz: "Asarlar", en: "Artworks" },
   intro: {
-    ru: "Избранные работы из портфолио Бабура Исмаилова. Откройте изображение, чтобы рассмотреть произведение целиком, или выберите название, чтобы узнать о нём подробнее.",
+    ru: "Избранные работы из портфолио Бобура Исмоилова. Откройте изображение, чтобы рассмотреть произведение целиком, или выберите название, чтобы узнать о нём подробнее.",
     uz: "Bobur Ismoilov portfoliosidan tanlangan asarlar. Har bir asarni toʻliq koʻrish va uning maʼlumotlarini alohida sahifada oʻqish mumkin.",
-    en: "Selected works from Babur Ismailov’s portfolio. Open a painting to view it in full, or select its title for details.",
+    en: "Selected works from Bobur Ismoilov’s portfolio. Open a painting to view it in full, or select its title for details.",
   },
 } as const satisfies Record<string, Localized>;
 

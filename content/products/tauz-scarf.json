@@ -1,0 +1,17 @@
+{
+  "title": {
+    "ru": "Платок TÁUZ × Bobur Ismoilov",
+    "uz": "TÁUZ × Bobur Ismoilov roʻmoli",
+    "en": "TÁUZ × Bobur Ismoilov scarf"
+  },
+  "description": {
+    "ru": "Художественные образы, воплощённые в текстиле. Платок по мотивам произведений Бобура Исмоилова в коллаборации с TÁUZ.",
+    "uz": "Toʻqimada mujassam badiiy obrazlar. Bobur Ismoilov asarlari asosida TÁUZ bilan hamkorlikda yaratilgan roʻmol.",
+    "en": "Artistic images in textile. A scarf after Bobur Ismoilov’s works, made with TÁUZ."
+  },
+  "image": "products/tauz-scarf.jpg",
+  "category": "objects",
+  "price": 3300000,
+  "collection": "TÁUZ × Bobur Ismoilov",
+  "publishedAt": "2026-12-22"
+}

@@ -1,5 +1,6 @@
 import type { RefObject } from "react";
 import type { Locale } from "~/shared/i18n/locale";
+import { BrandLogo } from "~/shared/ui/brand-logo";
 import { useLocale } from "~/shared/i18n/locale-context";
 import { common } from "~/shared/i18n/common-messages";
 import { HeaderFavoritesLink } from "../shop/header-favorites-link";
@@ -24,7 +25,7 @@ export function SiteHeader({ languagePicker, onLanguageChange }: SiteHeaderProps
   return (
     <header className={"site-header" + (overArt ? " header-over-art" : "")} inert={modalOpen}>
       <SiteLink className="wordmark" aria-label={t(layoutMessages.homeLink)}>
-        baburism
+        <BrandLogo />
       </SiteLink>
       <nav aria-label={t(layoutMessages.mainNavigation)}>
         <SiteLink to="catalog" className="desktop-link">

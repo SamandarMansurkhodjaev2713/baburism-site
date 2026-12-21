@@ -2,7 +2,7 @@
   "name": "baburism-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Baburism — the space of artist Babur Ismailov. Static, prerendered site for GitHub Pages.",
+  "description": "Boburism — the space of artist Bobur Ismoilov. Static, prerendered site for GitHub Pages.",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"
@@ -41,6 +41,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.72.1",
     "vite": "7.3.7",
-    "vitest": "3.2.7"
+    "vitest": "3.2.7",
+    "yaml": "^2.9.1"
   }
 }

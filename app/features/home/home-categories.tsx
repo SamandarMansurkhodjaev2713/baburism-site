@@ -4,11 +4,10 @@ import { ShopArrowIcon } from "~/shared/ui/icons";
 import { SiteLink } from "../layout/site-link";
 import { useCategoryArrivals } from "../layout/motion";
 import { ShopImage } from "../shop/shop-image";
-import { homeMessages } from "./messages";
 
 /** Category tiles; each opens the catalogue filtered to it. */
 export function HomeCategories() {
-  const { t, text } = useLocale();
+  const { text } = useLocale();
   useCategoryArrivals();
   return (
     <div className="home-categories">
@@ -30,7 +29,6 @@ export function HomeCategories() {
           </div>
         </SiteLink>
       ))}
-      <p className="category-art-note">{t(homeMessages.categoryArtNote)}</p>
     </div>
   );
 }

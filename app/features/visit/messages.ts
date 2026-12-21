@@ -15,9 +15,9 @@ export const visitMessages = {
   planVisit: { ru: "О посещении", uz: "Tashrif haqida", en: "Plan your visit" },
   directions: { ru: "Построить маршрут", uz: "Yoʻnalish", en: "Get directions" },
   mapTitle: {
-    ru: "Расположение пространства Baburism",
-    uz: "Baburism makoni manzili",
-    en: "Baburism location",
+    ru: "Расположение пространства Boburism",
+    uz: "Boburism makoni manzili",
+    en: "Boburism location",
   },
   openInMaps: { ru: "Открыть в картах", uz: "Xaritada ochish", en: "Open in maps" },
   findUs: { ru: "Как нас найти", uz: "Bizni qanday topish mumkin", en: "Find the space" },

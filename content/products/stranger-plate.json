@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Тарелка «Незнакомка»",
+    "uz": "«Notanish ayol» likopchasi",
+    "en": "“The stranger” plate"
+  },
+  "description": {
+    "ru": "Декоративная тарелка по мотивам картины Бобура Исмоилова «Незнакомка».",
+    "uz": "Bobur Ismoilovning «Notanish ayol» asari asosidagi bezak likopchasi.",
+    "en": "A decorative plate after Bobur Ismoilov’s painting “The stranger”."
+  },
+  "image": "products/stranger-plate.jpg",
+  "category": "porcelain",
+  "price": 600000,
+  "publishedAt": "2026-12-22"
+}

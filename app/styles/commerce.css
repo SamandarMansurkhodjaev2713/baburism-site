@@ -1,4 +1,4 @@
-/* Baburism's object collection shares the painting gallery's paper, ink and rhythm. */
+/* Boburism's object collection shares the painting gallery's paper, ink and rhythm. */
 .sr-only {
   position: absolute !important;
   width: 1px !important;
@@ -1518,5 +1518,11 @@
   }
   .shop-tools.is-expanded .shop-filter-toggle {
     grid-row: 2;
+  }
+}
+/* The narrowest phones: the shop header also holds the saved objects, so the wordmark steps back. */
+@media (max-width: 350px) {
+  .baburism.is-shop .site-header .wordmark {
+    font-size: 21.5px;
   }
 }

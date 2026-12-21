@@ -24,11 +24,16 @@ export function listFiles(directory) {
  * derived from the `index.html` files. The bare root page is the empty route.
  */
 export function prerenderedRoutes(outputDir = OUTPUT_DIR) {
-  return listFiles(outputDir)
-    .map((file) => relative(outputDir, file).split(sep).join("/"))
-    .filter((file) => file === "index.html" || file.endsWith("/index.html"))
-    .map((file) => file.slice(0, -"index.html".length).replace(/\/$/, ""))
-    .sort();
+  return (
+    listFiles(outputDir)
+      .map((file) => relative(outputDir, file).split(sep).join("/"))
+      // `admin/` is the content editor copied from `public/`, not a page of the site.
+      .filter(
+        (file) => file === "index.html" || (file.endsWith("/index.html") && file !== "admin/index.html"),
+      )
+      .map((file) => file.slice(0, -"index.html".length).replace(/\/$/, ""))
+      .sort()
+  );
 }
 
 /** Splits `ru/about` into its language and the rest (`about`); null when it is not a language page. */

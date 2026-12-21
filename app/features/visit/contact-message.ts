@@ -40,9 +40,9 @@ export function validateContact(draft: ContactDraft): ContactValidation {
 
 const labels = {
   greeting: {
-    ru: "Здравствуйте! Пишу с сайта Baburism.",
-    uz: "Salom! Baburism saytidan yozyapman.",
-    en: "Hello! I am writing from the Baburism website.",
+    ru: "Здравствуйте! Пишу с сайта Boburism.",
+    uz: "Salom! Boburism saytidan yozyapman.",
+    en: "Hello! I am writing from the Boburism website.",
   },
   subject: { ru: "Предмет", uz: "Buyum", en: "Object" },
   name: { ru: "Имя", uz: "Ism", en: "Name" },

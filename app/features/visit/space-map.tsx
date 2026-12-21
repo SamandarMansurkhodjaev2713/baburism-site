@@ -19,7 +19,8 @@ function supportsWebGl(): boolean {
 }
 
 export function SpaceMap() {
-  const { t } = useLocale();
+  const { t, text } = useLocale();
+  const address = text(settings.address);
   const [mode, setMode] = useState<MapMode>("closed");
   const { latitude, longitude } = settings;
   if (latitude === null || longitude === null) return null;
@@ -62,7 +63,7 @@ export function SpaceMap() {
       ) : (
         <div className="map-prompt">
           <h2>{t(visitMessages.findUs)}</h2>
-          {settings.address && <p>{settings.address}</p>}
+          {address && <p>{address}</p>}
           {mode === "closed" ? (
             <button
               className="action-link"

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "ru": "Шкатулка TÁUZ × Bobur Ismoilov",
+    "uz": "TÁUZ × Bobur Ismoilov qutichasi",
+    "en": "TÁUZ × Bobur Ismoilov box"
+  },
+  "description": {
+    "ru": "Художественный сюжет, воплощённый в предмете. Шкатулка по мотивам произведений Бобура Исмоилова в коллаборации с TÁUZ.",
+    "uz": "Buyumda mujassam badiiy syujet. Bobur Ismoilov asarlari asosida TÁUZ bilan hamkorlikda yaratilgan quticha.",
+    "en": "An artistic scene embodied in an object. A box after Bobur Ismoilov’s works, made with TÁUZ."
+  },
+  "image": "products/tauz-box.jpg",
+  "category": "objects",
+  "price": 3300000,
+  "collection": "TÁUZ × Bobur Ismoilov",
+  "publishedAt": "2026-12-22"
+}

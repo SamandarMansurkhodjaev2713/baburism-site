@@ -6,7 +6,7 @@ const SCROLL_THRESHOLD = 8;
 
 /**
  * On the home page the header sits transparently over the hero artwork until the page
- * scrolls (desktop) or the intro section reaches it (phones keep it over the art longer).
+ * scrolls (desktop) or the hero's words reach it (phones keep it over the art longer).
  */
 export function useHeaderOverArt(isHome: boolean): boolean {
   const [overArt, setOverArt] = useState(isHome);
@@ -18,11 +18,13 @@ export function useHeaderOverArt(isHome: boolean): boolean {
       frame = 0;
       const headerHeight =
         document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? DEFAULT_HEADER_HEIGHT;
-      const intro = document.getElementById("idea");
+      const reaches = (node: Element | null) =>
+        !!node && node.getClientRects().length > 0 && node.getBoundingClientRect().top <= headerHeight;
       setOverArt(
         isHome &&
           (window.innerWidth <= 700 || window.scrollY < SCROLL_THRESHOLD) &&
-          (!intro || intro.getBoundingClientRect().top > headerHeight),
+          !reaches(document.querySelector(".art-hero-text")) &&
+          !reaches(document.getElementById("idea")),
       );
     };
     const queue = () => {

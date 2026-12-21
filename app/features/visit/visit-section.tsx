@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { settings } from "~/shared/content";
 import { common } from "~/shared/i18n/common-messages";
 import { useLocale } from "~/shared/i18n/locale-context";
@@ -12,16 +13,18 @@ import { SpaceMap } from "./space-map";
 type VisitSectionProps = {
   /** The full Visit page: a page heading, the map and the contact form. */
   full?: boolean;
-  showGallery?: boolean;
+  /** Shown under the invitation, e.g. the walk through the space on the home page. */
+  children?: ReactNode;
 };
 
 function VisitDetails() {
   const { t, text } = useLocale();
   const hours = text(settings.hours);
+  const address = text(settings.address);
   return (
     <div className="visit-details">
-      <p>{settings.address || t(common.location)}</p>
-      {hours ? <p>{hours}</p> : !settings.address && <p>{t(visitMessages.comingSoon)}</p>}
+      <p>{address || t(common.location)}</p>
+      {hours ? <p>{hours}</p> : !address && <p>{t(visitMessages.comingSoon)}</p>}
       {settings.mapUrl && (
         <a href={settings.mapUrl} target="_blank" rel="noopener noreferrer" className="action-link">
           {t(visitMessages.directions)}
@@ -33,7 +36,7 @@ function VisitDetails() {
   );
 }
 
-export function VisitSection({ full = false, showGallery = true }: VisitSectionProps) {
+export function VisitSection({ full = false, children }: VisitSectionProps) {
   const { t } = useLocale();
   const Title = full ? "h1" : "h2";
   return (
@@ -56,7 +59,8 @@ export function VisitSection({ full = false, showGallery = true }: VisitSectionP
           )}
         </div>
       </div>
-      {showGallery && <SpaceGallery />}
+      {children}
+      {full && <SpaceGallery />}
       {full && <SpaceMap />}
       {full && (
         <div className="contact-section reveal">

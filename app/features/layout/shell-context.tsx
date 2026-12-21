@@ -9,7 +9,10 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { flushSync } from "react-dom";
 import { useLocation } from "react-router";
+import { viewTransition, visibleImage } from "~/shared/dom";
+import { publicAsset } from "~/shared/routing/urls";
 
 export type PageId =
   | "home"
@@ -47,6 +50,9 @@ type ShellValue = {
 };
 
 const ShellContext = createContext<ShellValue | null>(null);
+
+/** The page image the lightbox grew from; closing returns to it while it still shows the same picture. */
+const MORPH_NAME = "lightbox-image";
 
 const CURSOR_OFFSET = { x: 20, y: 22, flipX: 20, flipY: 18, margin: 12 };
 
@@ -104,17 +110,42 @@ export function ShellProvider({ page, children }: { page: PageId; children: Reac
   }, [hideArtCursor]);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
+  const lightboxOrigin = useRef<{ src: string; image: HTMLImageElement } | null>(null);
+  const lightboxRef = useRef(lightbox);
+  useEffect(() => {
+    lightboxRef.current = lightbox;
+  }, [lightbox]);
+
   const openLightbox = useCallback(
     (image: LightboxImage, gallery: readonly LightboxImage[] = [image]) => {
       hideArtCursor();
-      setLightbox({
+      const next = {
         current: image,
         gallery: gallery.some((item) => item.src === image.src) ? gallery : [image],
-      });
+      };
+      const source = visibleImage(publicAsset(image.src));
+      lightboxOrigin.current = source ? { src: image.src, image: source } : null;
+      if (source) source.style.viewTransitionName = MORPH_NAME;
+      void viewTransition(
+        "lightbox",
+        () => flushSync(() => setLightbox(next)),
+        () => source?.style.removeProperty("view-transition-name"),
+      ).finally(() => source?.style.removeProperty("view-transition-name"));
     },
     [hideArtCursor],
   );
-  const closeLightbox = useCallback(() => setLightbox(null), []);
+  const closeLightbox = useCallback(() => {
+    const origin = lightboxOrigin.current;
+    lightboxOrigin.current = null;
+    const returning =
+      origin && origin.image.isConnected && lightboxRef.current?.current.src === origin.src
+        ? origin.image
+        : null;
+    void viewTransition("lightbox", () => {
+      flushSync(() => setLightbox(null));
+      if (returning) returning.style.viewTransitionName = MORPH_NAME;
+    }).finally(() => returning?.style.removeProperty("view-transition-name"));
+  }, []);
   const moveLightbox = useCallback((step: 1 | -1) => {
     setLightbox((state) => {
       if (!state || state.gallery.length < 2) return state;

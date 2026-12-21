@@ -11,9 +11,9 @@ const MAX_DRAFT_CHARS = 3500;
 const MAX_DRAFT_URL_CHARS = 7800;
 
 const GREETING: Localized = {
-  ru: "Здравствуйте! Интересуют предметы Baburism:",
-  uz: "Salom! Baburism buyumlari bilan qiziqyapman:",
-  en: "Hello! I am interested in these Baburism objects:",
+  ru: "Здравствуйте! Интересуют предметы Boburism:",
+  uz: "Salom! Boburism buyumlari bilan qiziqyapman:",
+  en: "Hello! I am interested in these Boburism objects:",
 };
 const ENDING: Localized = {
   ru: "Подскажите, пожалуйста, наличие и как их приобрести.",

@@ -1,3 +1,4 @@
+import { pulse } from "~/shared/dom";
 import { useState } from "react";
 import { products, type Product } from "~/shared/content";
 import { findArtwork } from "~/shared/content/artworks";
@@ -114,7 +115,10 @@ export function ProductPage({ product }: { product: Product }) {
             className="shop-save-product"
             disabled={!saved.ready || limitReached}
             aria-pressed={!!savedItem}
-            onClick={() => saved.toggle(product.slug, variant)}
+            onClick={(event) => {
+              if (!savedItem) pulse(event.currentTarget.querySelector("svg"));
+              saved.toggle(product.slug, variant);
+            }}
           >
             <HeartIcon filled={!!savedItem} />
             {t(savedItem ? productMessages.saved : productMessages.save)}

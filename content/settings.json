@@ -1,14 +1,29 @@
 {
   "salesTelegram": "",
-  "address": "",
-  "hours": { "ru": "", "uz": "", "en": "" },
+  "address": {
+    "ru": "Tashkent City Mall, 2-й этаж",
+    "uz": "Tashkent City Mall, 2-qavat",
+    "en": "Tashkent City Mall, 2nd floor"
+  },
+  "hours": {
+    "ru": "",
+    "uz": "",
+    "en": ""
+  },
   "phone": "",
   "email": "",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/boburism.uz",
   "telegram": "",
   "mapUrl": "",
   "latitude": null,
   "longitude": null,
-  "spacePhotos": [],
+  "spacePhotos": [
+    "space/hall.jpg",
+    "space/entrance.jpg",
+    "space/plates.jpg",
+    "space/figures.jpg",
+    "space/box.jpg",
+    "space/logo-wall.jpg"
+  ],
   "curatedArtworks": ["keeping-balance", "duality", "black-river", "pomegranate-feast", "fruit"]
 }
