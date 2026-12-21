@@ -44,9 +44,9 @@ export const homeMessages = {
     en: "A painting can stay with you long after you have walked away. In a memory, a feeling, an everyday object.",
   },
   introBody: {
-    ru: "Boburism задуман как продолжение художественного мира Бобура Исмоилова. Здесь произведения, будущая коллекция предметов и встречи с искусством складываются в один разговор.",
-    uz: "Boburism Bobur Ismoilovning badiiy olami davomi sifatida oʻylangan. Bu yerda asarlar, kelajakdagi buyumlar kolleksiyasi va sanʼat bilan uchrashuvlar bir suhbatga qoʻshiladi.",
-    en: "Boburism is conceived as a continuation of Bobur Ismoilov’s artistic world. Artworks, a future collection of objects and encounters with art become part of one conversation.",
+    ru: "Boburism продолжает художественный мир Бобура Исмоилова. Здесь картины, предметы по их мотивам и встречи с искусством складываются в один разговор.",
+    uz: "Boburism Bobur Ismoilovning badiiy olamini davom ettiradi. Bu yerda kartinalar, ular asosida yaratilgan buyumlar va sanʼat bilan uchrashuvlar bir suhbatga qoʻshiladi.",
+    en: "Boburism continues Bobur Ismoilov’s artistic world. Paintings, the objects they inspire and encounters with art become part of one conversation.",
   },
   categories: { ru: "Категории", uz: "Toifalar", en: "Categories" },
   fullCatalogue: { ru: "Весь каталог", uz: "Butun katalog", en: "Full catalogue" },

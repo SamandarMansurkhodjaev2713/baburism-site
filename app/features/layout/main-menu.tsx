@@ -7,6 +7,7 @@ import { useLocale } from "~/shared/i18n/locale-context";
 import { common } from "~/shared/i18n/common-messages";
 import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon, CloseIcon } from "~/shared/ui/icons";
+import { DeveloperCredit } from "./developer-credit";
 import { layoutMessages, menuDescriptions } from "./messages";
 import { useShell, type PageId } from "./shell-context";
 import { SiteLink } from "./site-link";
@@ -150,6 +151,7 @@ export function MainMenu({ onLanguageChange }: { onLanguageChange: (locale: Loca
         </div>
         <p>{t(common.location)}</p>
       </div>
+      <DeveloperCredit />
     </div>
   );
 }

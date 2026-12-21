@@ -7,6 +7,7 @@ import { useLocale } from "~/shared/i18n/locale-context";
 import { common } from "~/shared/i18n/common-messages";
 import { ArrowIcon } from "~/shared/ui/icons";
 import { ContactLinks } from "../visit/contact-links";
+import { DeveloperCredit } from "./developer-credit";
 import { layoutMessages } from "./messages";
 import { useShell } from "./shell-context";
 import { SiteLink } from "./site-link";
@@ -82,6 +83,7 @@ export function SiteFooter({ onLanguageChange }: { onLanguageChange: (locale: Lo
           <span>↑</span>
         </button>
       </div>
+      <DeveloperCredit />
     </footer>
   );
 }

@@ -390,3 +390,82 @@
   color: var(--muted);
   margin: 42px 0 20px;
 }
+
+/* Who built the site: the last, quietest line of the footer and the menu. */
+.developer-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 22px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #a39684;
+}
+.developer-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #c7b9a7;
+  transition: color 0.25s ease;
+}
+.developer-credit a > span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.developer-credit svg {
+  flex: none;
+}
+.developer-credit a:hover {
+  color: var(--paper);
+}
+.developer-credit a:hover > span {
+  background-size: 100% 1px;
+}
+.footer .developer-credit {
+  margin-top: 14px;
+}
+.menu-overlay .developer-credit {
+  margin: 0 var(--gutter);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+@media (max-width: 700px) {
+  .developer-credit {
+    column-gap: 18px;
+  }
+  .developer-credit > span {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .developer-credit a,
+  .developer-credit a > span {
+    transition: none;
+  }
+}
+
+/* The whole menu, down to the languages and the credit, fits one screen of ordinary height. */
+@media (min-width: 701px) {
+  .baburism .menu-content {
+    padding-block: clamp(14px, 2.4svh, 44px);
+  }
+  .baburism .menu-label {
+    margin-bottom: clamp(8px, 1.6svh, 22px);
+  }
+  .baburism .menu-link {
+    font-size: clamp(28px, min(4.25vw, 5.1svh), 66px);
+    min-height: 44px;
+    padding-block: clamp(5px, 1.05svh, 14px);
+  }
+  .menu-art-stack {
+    aspect-ratio: auto;
+    height: min(36vw, 100svh - 430px);
+    min-height: 200px;
+  }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .baburism .menu-link {
+    min-height: 48px;
+    padding-block: 6px;
+  }
+}

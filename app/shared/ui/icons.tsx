@@ -156,3 +156,26 @@ export function ViewerIcon({ name }: { name: keyof typeof VIEWER_PATHS }) {
     </svg>
   );
 }
+
+export function InstagramIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="4.2" strokeWidth="1.6" />
+      <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function TelegramIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <path
+        d="M21 4 2.8 11.2l5.7 2.1M21 4l-3.2 15.5-9.3-6.2M21 4 8.5 13.3v6.2l3.2-4"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
