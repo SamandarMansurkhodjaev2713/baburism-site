@@ -4,7 +4,9 @@ backend:
   name: github
   repo: SamandarMansurkhodjaev2713/baburism-site
   branch: main
-  auth_methods: [token]
+  # Username and password sign-in for people without GitHub: Sveltia CMS Additions on Cloudflare.
+  auth_type: additions
+  base_url: https://boburism-login.sam4k27.workers.dev
 
 app_title: "Boburism"
 logo: { src: ../favicon.svg, show_in_header: true }
