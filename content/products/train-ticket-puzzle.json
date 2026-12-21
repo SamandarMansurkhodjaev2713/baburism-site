@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilovning «Train ticket» asari asosidagi yogʻoch pazl.",
     "en": "A wooden puzzle after Bobur Ismoilov’s painting “Train ticket”."
   },
-  "image": "products/train-ticket-puzzle.jpg",
+  "image": "/products/train-ticket-puzzle.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 500000,
   "material": {
     "ru": "Дерево",

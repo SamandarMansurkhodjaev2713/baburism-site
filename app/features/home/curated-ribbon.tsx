@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { products, settings } from "~/shared/content";
 import { findArtwork } from "~/shared/content/artworks";
 import { pickLocalized, type Locale } from "~/shared/i18n/locale";
@@ -12,12 +13,14 @@ import { homeMessages } from "./messages";
 
 /** The loop needs at least this much content per copy to never show an empty edge. */
 const MIN_SEQUENCE_WIDTH = 2400;
-const ESTIMATED_ITEM_WIDTH = 250;
+const ESTIMATED_ITEM_WIDTH = 220;
+/** Product photographs share one upright format; paintings keep their own. */
+const PRODUCT_RATIO = 7 / 8;
 /** Three identical copies: the middle one is real, the outer ones make the loop seamless. */
 const COPIES = [0, 1, 2] as const;
 const REAL_COPY = 1;
 
-type RibbonItem = { id: string; to: string; image: string; title: string; meta: string };
+type RibbonItem = { id: string; to: string; image: string; ratio: number; title: string; meta: string };
 
 /** Curated artworks interleaved with curated objects. */
 function ribbonItems(locale: Locale): RibbonItem[] {
@@ -29,6 +32,7 @@ function ribbonItems(locale: Locale): RibbonItem[] {
             id: artwork.slug,
             to: `artwork/${artwork.slug}`,
             image: artwork.image.path,
+            ratio: artwork.image.width / artwork.image.height,
             title: artwork.title[locale],
             meta: String(artwork.year),
           },
@@ -41,6 +45,7 @@ function ribbonItems(locale: Locale): RibbonItem[] {
       id: product.slug,
       to: `product/${product.slug}`,
       image: product.image,
+      ratio: PRODUCT_RATIO,
       title: pickLocalized(product.title, locale),
       meta: productPrice(product, locale),
     }));
@@ -91,6 +96,7 @@ export function CuratedRibbon() {
                   <a
                     href={documentPath(localePath(locale, item.to))}
                     className="curated-item"
+                    style={{ "--ratio": item.ratio } as CSSProperties}
                     key={`${item.id}-${position}`}
                     draggable={false}
                     tabIndex={repeat ? -1 : undefined}

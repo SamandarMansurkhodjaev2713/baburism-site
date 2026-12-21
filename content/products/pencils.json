@@ -9,8 +9,9 @@
     "uz": "BOBURISM toʻplami qalamlari.",
     "en": "Pencils from the BOBURISM collection."
   },
-  "image": "products/pencils.jpg",
+  "image": "/products/pencils.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 20000,
   "publishedAt": "2026-12-22"
 }

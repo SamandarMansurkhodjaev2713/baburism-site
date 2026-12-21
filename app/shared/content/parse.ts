@@ -13,8 +13,9 @@ import {
 
 export type SiteContent = {
   settings: Settings;
+  /** Categories that have something to show (all of them while the catalogue is empty). */
   categories: readonly Category[];
-  /** Curated objects first, then the most recently published. */
+  /** Visible objects only: curated first, then the most recently published. */
   products: readonly Product[];
   /** Most recently published first. */
   articles: readonly Article[];
@@ -78,10 +79,14 @@ export function parseContent(raw: RawContent): SiteContent {
     }
   }
 
+  // Hidden objects are validated above like any other, so switching one on never breaks the build.
+  const visible = products.filter((product) => !product.hidden);
+  const used = new Set(visible.map((product) => product.category));
+
   return {
     settings,
-    categories,
-    products: [...products].sort((a, b) => Number(b.curated) - Number(a.curated) || byNewest(a, b)),
+    categories: visible.length ? categories.filter((category) => used.has(category.id)) : categories,
+    products: visible.sort((a, b) => Number(b.curated) - Number(a.curated) || byNewest(a, b)),
     articles: [...articles].sort(byNewest),
   };
 }

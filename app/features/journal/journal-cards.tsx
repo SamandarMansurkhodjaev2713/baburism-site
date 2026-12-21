@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { articles, type ArticleTopic } from "~/shared/content";
 import { common } from "~/shared/i18n/common-messages";
 import { useLocale } from "~/shared/i18n/locale-context";
@@ -19,6 +19,8 @@ type JournalCard = {
   description: string;
   image: string;
   imageAlt: string;
+  /** CSS object-position of the subject, so a cropped cover still shows it. */
+  imageFocus?: string;
   label: string;
   meta: string;
   source: string;
@@ -46,6 +48,7 @@ function useJournalCards(): JournalCard[] {
     title: t(interview.title),
     description: t(interview.summary),
     image: interview.image,
+    imageFocus: interview.imageFocus,
     // The first interview is illustrated with the artist's portrait.
     imageAlt: index === 0 ? t(common.artistName) : t(interview.title),
     label: t(journalMessages.interview),
@@ -77,11 +80,8 @@ export function JournalCards({ full = false, topic = "all", onTopicChange }: Jou
         const content = (
           <>
             {card.image && (
-              <div className="journal-image">
+              <div className="journal-image" style={{ "--focus": card.imageFocus } as CSSProperties}>
                 <img src={publicAsset(card.image)} alt={card.imageAlt} loading="lazy" />
-                <span className="card-arrow">
-                  <ArrowIcon diagonal />
-                </span>
               </div>
             )}
             <div className="journal-card-copy">

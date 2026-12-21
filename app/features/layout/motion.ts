@@ -120,8 +120,9 @@ export function useCategoryArrivals() {
   }, []);
 }
 
-/** Cards and space photos that unroll like a sheet of paper; the ribbon's duplicate copies are excluded. */
-const CARD_TARGETS = ".shop-card:not(.curated-section *),.space-gallery > button,.home-space-stop";
+/** Cards, paintings, stories and space photos that unroll like a sheet of paper; the ribbon's duplicate copies are excluded. */
+const CARD_TARGETS =
+  ".shop-card:not(.curated-section *),.space-gallery > button,.home-space-stop,.work-row > figure,.journal-card";
 /** Display headings set in TitleLines rise line by line. */
 const HEADING_TARGETS = "h2.expressive";
 const MAX_STAGGER = 5;
@@ -163,7 +164,8 @@ export function useArrivals() {
           ],
           { ...timing, duration: 720 },
         );
-        const frame = node.querySelector(".shop-card-image,.home-space-image") ?? node;
+        const frame =
+          node.querySelector(".shop-card-image,.home-space-image,.art-button,.journal-image") ?? node;
         registry.animate(frame, [{ clipPath: "inset(0 0 14% 0)" }, { clipPath: "inset(0 0 0 0)" }], {
           ...timing,
           duration: 860,

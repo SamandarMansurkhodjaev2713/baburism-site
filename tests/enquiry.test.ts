@@ -27,6 +27,7 @@ function product(slug: string, overrides: Partial<Product> = {}): Product {
     edition: "",
     care: { ru: "", uz: "", en: "" },
     curated: false,
+    hidden: false,
     publishedAt: "2026-01-01",
     ...overrides,
   };

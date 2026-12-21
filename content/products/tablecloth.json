@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilov ijodi asosidagi toʻqima dasturxon: uyingiz estetikasini toʻldiradi va interyerda badiiy urgʻuga aylanadi.",
     "en": "A textile tablecloth after Bobur Ismoilov’s art that completes the look of your home and becomes an artistic accent."
   },
-  "image": "products/tablecloth.jpg",
+  "image": "/products/tablecloth.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 500000,
   "publishedAt": "2026-12-22"
 }

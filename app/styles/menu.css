@@ -1,0 +1,153 @@
+/*
+ * Opening the menu: a dark sheet is drawn down over the page, then its contents take their places:
+ * lines are ruled, words rise out of them, the painting is uncovered last. Closing is quicker and
+ * rolls the sheet back up. Everything runs on transitions, so it can be interrupted at any moment.
+ */
+
+.baburism .menu-overlay {
+  --sheet: cubic-bezier(0.22, 1, 0.36, 1);
+  --rise: cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.46s cubic-bezier(0.65, 0, 0.2, 1),
+    visibility 0s 0.46s;
+}
+.baburism .menu-overlay.is-open {
+  clip-path: inset(0);
+  transition:
+    clip-path 0.72s var(--sheet),
+    visibility 0s;
+}
+
+/* Rows: the rule is drawn from the left, the word rises from behind it. */
+.baburism .menu-row {
+  position: relative;
+  border-bottom: 0;
+}
+.baburism .menu-row::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: #f2efea29;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease 0.2s;
+}
+.is-open .menu-row::after {
+  transform: scaleX(1);
+  transition: transform 0.9s var(--rise) calc(0.14s + var(--i) * 0.045s);
+}
+.baburism .menu-link > span {
+  translate: 0 100%;
+  clip-path: inset(-10% -4% 110% -4%);
+  transition:
+    translate 0.2s ease,
+    clip-path 0.2s ease,
+    transform 0.35s var(--rise);
+}
+.baburism .is-open .menu-link > span,
+.baburism.is-open .menu-link > span,
+.menu-overlay.is-open .menu-link > span {
+  translate: 0 0;
+  clip-path: inset(-10% -4% -24% -4%);
+  transition:
+    translate 0.85s var(--rise) calc(0.16s + var(--i) * 0.045s),
+    clip-path 0.85s var(--rise) calc(0.16s + var(--i) * 0.045s),
+    transform 0.35s var(--rise);
+}
+
+/* Quiet parts settle after the words. */
+.baburism .menu-overlay:not(.is-open) .menu-link svg,
+.menu-overlay :is(.menu-label, .menu-preview-text, .menu-bottom, .developer-credit) {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.menu-overlay.is-open :is(.menu-label, .menu-preview-text, .menu-bottom, .developer-credit) {
+  opacity: 1;
+  transition: opacity 0.7s ease 0.42s;
+}
+.menu-overlay.is-open .menu-link svg {
+  opacity: 0.45;
+  transition:
+    opacity 0.6s ease calc(0.36s + var(--i) * 0.045s),
+    transform 0.4s var(--rise);
+}
+.menu-overlay.is-open :is(.menu-link.current, .menu-link:hover, .menu-link:focus-visible) svg {
+  opacity: 1;
+}
+
+/* The painting: uncovered from below while it settles into its frame. */
+.baburism .menu-art-stack {
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.24s ease;
+}
+.menu-overlay.is-open .menu-art-stack {
+  clip-path: inset(0);
+  transition: clip-path 1.05s var(--rise) 0.26s;
+}
+.baburism .menu-art-stack img {
+  z-index: 0;
+  object-fit: cover;
+  transform: none;
+  scale: 1.09;
+  opacity: 0;
+  /* The previous painting stays underneath until the next one has covered it. */
+  transition: opacity 0s 0.7s;
+}
+.baburism .menu-art-stack img.active {
+  z-index: 1;
+  opacity: 1;
+  animation: menu-painting 0.75s var(--rise) both;
+}
+.menu-overlay.is-open .menu-art-stack img.active {
+  scale: 1;
+  transition:
+    opacity 0s,
+    scale 1.4s var(--rise) 0.1s;
+}
+@keyframes menu-painting {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.menu-overlay.is-open .menu-preview-text > * {
+  animation: menu-caption 0.6s var(--rise) both;
+}
+.menu-overlay.is-open .menu-preview-text > * + * {
+  animation-delay: 0.07s;
+}
+@keyframes menu-caption {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* On the narrowest phones the logo gives way, so the close button stays inside the screen. */
+@media (max-width: 370px) {
+  .baburism .menu-top {
+    gap: 16px;
+  }
+  .baburism .menu-top .wordmark {
+    font-size: 22px;
+  }
+  .baburism .menu-close {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay,
+  .menu-overlay *,
+  .menu-overlay *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

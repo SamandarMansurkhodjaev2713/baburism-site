@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilovning «Letter» asari asosidagi yogʻoch pazl.",
     "en": "A wooden puzzle after Bobur Ismoilov’s painting “Letter”."
   },
-  "image": "products/letter-puzzle.jpg",
+  "image": "/products/letter-puzzle.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 500000,
   "material": {
     "ru": "Дерево",

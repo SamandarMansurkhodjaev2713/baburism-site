@@ -9,8 +9,9 @@
     "uz": "Buyumda mujassam badiiy syujet. Bobur Ismoilov asarlari asosida TÁUZ bilan hamkorlikda yaratilgan quticha.",
     "en": "An artistic scene embodied in an object. A box after Bobur Ismoilov’s works, made with TÁUZ."
   },
-  "image": "products/tauz-box.jpg",
+  "image": "/products/tauz-box.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 3300000,
   "collection": "TÁUZ × Bobur Ismoilov",
   "publishedAt": "2026-12-22"

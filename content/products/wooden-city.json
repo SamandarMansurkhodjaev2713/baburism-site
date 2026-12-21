@@ -9,8 +9,9 @@
     "uz": "Samarqand meʼmoriy obrazlaridan ilhomlangan yogʻoch oʻyinchoqlar: bolalar oʻz shaharlarini quradi, hikoyalar oʻylab topadi va oʻyin orqali meʼmorchilik bilan tanishadi. Qoʻlda yasalgan.",
     "en": "Wooden toys inspired by the architecture of Samarkand: children build their own cities, invent stories and meet architecture through play. Handmade."
   },
-  "image": "products/wooden-city.jpg",
+  "image": "/products/wooden-city.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 2000000,
   "material": {
     "ru": "Натуральное дерево",

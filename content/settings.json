@@ -1,5 +1,5 @@
 {
-  "salesTelegram": "",
+  "salesTelegram": "@Madiyor_Suhochev",
   "address": {
     "ru": "Tashkent City Mall, 2-й этаж",
     "uz": "Tashkent City Mall, 2-qavat",
@@ -18,12 +18,12 @@
   "latitude": null,
   "longitude": null,
   "spacePhotos": [
-    "space/hall.jpg",
-    "space/entrance.jpg",
-    "space/plates.jpg",
-    "space/figures.jpg",
-    "space/box.jpg",
-    "space/logo-wall.jpg"
+    "/space/hall.jpg",
+    "/space/entrance.jpg",
+    "/space/plates.jpg",
+    "/space/figures.jpg",
+    "/space/box.jpg",
+    "/space/logo-wall.jpg"
   ],
   "curatedArtworks": ["keeping-balance", "duality", "black-river", "pomegranate-feast", "fruit"]
 }

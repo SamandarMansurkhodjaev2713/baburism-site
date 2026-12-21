@@ -9,8 +9,9 @@
     "uz": "Qahramonlarni koʻzdan kechiring, tafsilotlarni kashf eting va Bobur Ismoilov syujetlariga uning asarlari asosidagi boʻyash kitoblari orqali shoʻngʻing.",
     "en": "Look closely at the characters, discover the details and step into Bobur Ismoilov’s scenes through colouring books made after his works."
   },
-  "image": "products/colouring-book.jpg",
+  "image": "/products/colouring-book.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 350000,
   "publishedAt": "2026-12-22"
 }

@@ -1,13 +1,17 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import type { Config } from "@react-router/dev/config";
 import { siteConfig } from "./site.config.mjs";
 import { ARTWORK_SLUGS } from "./app/shared/content/artworks";
 import { LOCALES } from "./app/shared/i18n/locale";
 
-/** Slugs of the JSON files in a content folder; the file name is the slug. */
+/** Slugs of the visible JSON files in a content folder; the file name is the slug. */
 function contentSlugs(folder: string): string[] {
-  return readdirSync(new URL(`./content/${folder}/`, import.meta.url))
+  const directory = new URL(`./content/${folder}/`, import.meta.url);
+  return readdirSync(directory)
     .filter((file) => file.endsWith(".json"))
+    .filter(
+      (file) => !(JSON.parse(readFileSync(new URL(file, directory), "utf8")) as { hidden?: boolean }).hidden,
+    )
     .map((file) => file.slice(0, -".json".length))
     .sort();
 }

@@ -59,6 +59,22 @@ describe("parseContent", () => {
     expect(content.products.map((item) => item.slug)).toEqual(["pinned", "new", "old"]);
   });
 
+  it("keeps hidden objects, and categories left empty by them, off the site", () => {
+    const plate = { ...product, category: "porcelain" };
+    const products = {
+      "/content/products/cup.json": { ...product, hidden: true },
+      "/content/products/plate.json": plate,
+    };
+    const content = parseContent(raw({ products }));
+    expect(content.products.map((item) => item.slug)).toEqual(["plate"]);
+    expect(content.categories.map((item) => item.id)).toEqual(["porcelain"]);
+  });
+
+  it("still validates hidden objects", () => {
+    const products = { "/content/products/cup.json": { ...product, hidden: true, price: -1 } };
+    expect(() => parseContent(raw({ products }))).toThrow(/cup\.json/);
+  });
+
   it("reports the file and the problem for invalid content", () => {
     const run = () =>
       parseContent(raw({ products: { "/content/products/bad.json": { ...product, price: -1 } } }));

@@ -23,6 +23,8 @@ import "./styles/collection-refinement.css";
 import "./styles/catalogue-studio.css";
 import "./styles/inner-pages.css";
 import "./styles/artwork-explorer.css";
+import "./styles/frames.css";
+import "./styles/menu.css";
 import "./styles/motion.css";
 
 export const links: Route.LinksFunction = () => [

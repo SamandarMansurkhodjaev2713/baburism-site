@@ -24,10 +24,10 @@ html[data-transition="lightbox"] .site-header {
 }
 
 ::view-transition-old(root) {
-  animation: page-leave 0.2s var(--ease-leave) both;
+  animation: page-recede 0.3s var(--ease-leave) both;
 }
 ::view-transition-new(root) {
-  animation: page-arrive 0.52s var(--ease-arrive) both;
+  animation: page-arrive 0.78s var(--ease-arrive) 0.08s both;
 }
 ::view-transition-group(site-header) {
   animation: none;
@@ -38,26 +38,38 @@ html[data-transition="lightbox"] .site-header {
     opacity: 0;
   }
 }
+@keyframes page-recede {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
 @keyframes page-arrive {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(26px);
   }
 }
 
-/* A product picture travels from its catalogue card to the product page. */
+/* A picture travels from its card or its place on the wall to its own page. */
+.artwork-page .art-button img {
+  view-transition-name: artwork-picture;
+}
 .shop-product-picture img {
   view-transition-name: product-picture;
 }
-::view-transition-group(product-picture) {
-  animation-duration: 0.62s;
+::view-transition-group(product-picture),
+::view-transition-group(artwork-picture) {
+  animation-duration: 0.78s;
   animation-timing-function: var(--ease-arrive);
 }
 ::view-transition-old(product-picture),
-::view-transition-new(product-picture) {
+::view-transition-new(product-picture),
+::view-transition-old(artwork-picture),
+::view-transition-new(artwork-picture) {
   animation-duration: 0.4s;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 /* ---------- Lightbox: the picture grows out of its place on the page and returns there ---------- */

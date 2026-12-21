@@ -9,8 +9,9 @@
     "uz": "Toʻqimada mujassam badiiy obrazlar. Bobur Ismoilov asarlari asosida TÁUZ bilan hamkorlikda yaratilgan galstuk.",
     "en": "Artistic images in textile. A tie after Bobur Ismoilov’s works, made with TÁUZ."
   },
-  "image": "products/tauz-tie.jpg",
+  "image": "/products/tauz-tie.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 2200000,
   "collection": "TÁUZ × Bobur Ismoilov",
   "publishedAt": "2026-12-22"

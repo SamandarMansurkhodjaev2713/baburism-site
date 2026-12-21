@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilovning «Adashgan kuchukcha hikoyasi» asari asosidagi yogʻoch pazl.",
     "en": "A wooden puzzle after Bobur Ismoilov’s painting “The story of a lost little dog”."
   },
-  "image": "products/lost-dog-puzzle.jpg",
+  "image": "/products/lost-dog-puzzle.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 500000,
   "material": {
     "ru": "Дерево",

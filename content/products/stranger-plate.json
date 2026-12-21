@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilovning «Notanish ayol» asari asosidagi bezak likopchasi.",
     "en": "A decorative plate after Bobur Ismoilov’s painting “The stranger”."
   },
-  "image": "products/stranger-plate.jpg",
+  "image": "/products/stranger-plate.jpg",
   "category": "porcelain",
+  "stock": "request",
   "price": 600000,
   "publishedAt": "2026-12-22"
 }

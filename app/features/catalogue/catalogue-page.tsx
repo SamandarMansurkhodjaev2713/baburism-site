@@ -26,9 +26,12 @@ export function CataloguePage() {
   const { locale, t, text } = useLocale();
   const saved = useSavedProducts();
   const location = useLocation();
-  const { query, setSearch, update } = useCatalogueQuery();
+  const { query: requested, setSearch, update } = useCatalogueQuery();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersButton = useRef<HTMLButtonElement>(null);
+  // An old link may name a category that has nothing to show now; the whole catalogue is a better answer.
+  const category = categories.find((item) => item.id === requested.category);
+  const query = { ...requested, category: category?.id ?? "" };
 
   // "Back to catalogue" on a product page restores these filters.
   useEffect(() => rememberCatalogueQuery(location.search), [location.search]);
@@ -43,8 +46,7 @@ export function CataloguePage() {
   const countFor = (draft: CatalogueFilters) => filterProducts(products, { ...query, ...draft }).length;
   const filterCount = Number(!!query.stock) + Number(!!query.collection) + Number(!!query.maxPrice);
   const anyActive = filterCount > 0 || !!query.search || !!query.category;
-  const category = categories.find((item) => item.id === query.category);
-  const categoryTitle = category ? text(category.title) : query.category || t(catalogueMessages.allObjects);
+  const categoryTitle = category ? text(category.title) : t(catalogueMessages.allObjects);
   const comingArtwork = getArtwork("duality");
 
   const clearAll = () => update({ ...EMPTY_FILTERS, search: "", category: "", sort: "selected" });

@@ -6,7 +6,8 @@ backend:
   branch: main
   auth_methods: [token]
 
-app_title: "Boburism — редактор"
+app_title: "Boburism"
+logo: { src: ../favicon.svg, show_in_header: true }
 site_url: https://samandarmansurkhodjaev2713.github.io/baburism-site/
 
 media_folder: public/uploads
@@ -28,28 +29,79 @@ collections:
   - name: products
     label: "Товары"
     label_singular: "Товар"
+    icon: storefront
+    description: "Цены и наличие сразу у многих товаров: нажмите «Редактировать» над списком."
     folder: content/products
+    media_folder: /public/products
+    public_folder: /products
     format: json
     extension: json
     identifier_field: title.ru
-    summary: "{{title.ru}}"
+    summary: "{{title.ru}}{{hidden | ternary(' · скрыт', '')}}"
+    editor: { preview: false }
+    thumbnail: image
+    table_columns:
+      - { field: title.ru, label: "Название" }
+      - price
+      - stock
+      - category
+      - { field: hidden, label: "Скрыт" }
+    preview_path: "ru/product/{{slug}}/"
     slug:
       template: "{{fields.title.en}}"
+      editable: [create]
+      hint: "Адрес страницы товара. Латинские буквы, цифры и дефисы, например: lost-dog-puzzle"
       pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Латинские буквы, цифры и дефисы']
+    sortable_fields:
+      fields: [title.ru, price, publishedAt]
+      default: { field: title.ru, direction: ascending }
+    view_filters:
+      - { label: "Без цены", field: price, empty: true }
+      - { label: "Скрыты с сайта", field: hidden, pattern: true }
+      - { label: "Показываются первыми", field: curated, pattern: true }
+      - { label: "Продано", field: stock, pattern: sold }
+    view_groups:
+      - { label: "Категория", field: category }
+      - { label: "Наличие", field: stock }
+    bulk_edit: { fields: [price, stock, hidden, curated] }
     fields:
       - name: title
         label: "Название"
         widget: object
-        fields:
+        hint: "Если узбекский или английский оставить пустым, сайт покажет русский текст."
+        fields: &titleTexts
           - { name: ru, label: "Русский", widget: string, required: true }
           - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
           - { name: en, label: "English", widget: string, required: false }
+      - { name: image, label: "Главное фото", widget: image, hint: "До 15 МБ. Фото само уменьшится до нужного размера." }
+      - { name: images, label: "Ещё фото", widget: image, required: false, multiple: true }
+      - name: category
+        label: "Категория"
+        widget: relation
+        collection: _singletons
+        file: categories
+        value_field: "categories.*.id"
+        display_fields: ["categories.*.title.ru"]
+        search_fields: ["categories.*.title.ru"]
+      - { name: price, label: "Цена", widget: number, required: false, value_type: float, min: 0, hint: "Только число, например 600000. Если оставить пустым, на сайте будет «По запросу»." }
+      - { name: currency, label: "Валюта", widget: select, default: UZS, options: [UZS, USD, EUR] }
+      - name: stock
+        label: "Наличие"
+        widget: select
+        default: request
+        options: &stockOptions
+          - { label: "В наличии", value: available }
+          - { label: "Под заказ", value: request }
+          - { label: "Продано", value: sold }
+      - { name: hidden, label: "Скрыть с сайта", widget: boolean, required: false, default: false, hint: "Товар останется здесь, но покупатели его не увидят. Удобно, пока нет цены или фото." }
+      - { name: curated, label: "Показывать первым", widget: boolean, required: false, default: false, hint: "Первым в каталоге и в ленте «Выбор Boburism» на главной." }
       - name: description
         label: "Краткое описание"
         widget: object
         required: false
         collapsed: true
-        fields:
+        summary: "{{ru}}"
+        fields: &longTexts
           - { name: ru, label: "Русский", widget: text, required: false }
           - { name: uz, label: "Oʻzbekcha", widget: text, required: false }
           - { name: en, label: "English", widget: text, required: false }
@@ -58,68 +110,51 @@ collections:
         widget: object
         required: false
         collapsed: true
-        fields:
-          - { name: ru, label: "Русский", widget: text, required: false }
-          - { name: uz, label: "Oʻzbekcha", widget: text, required: false }
-          - { name: en, label: "English", widget: text, required: false }
-      - { name: image, label: "Главное фото", widget: image }
-      - { name: images, label: "Ещё фото", widget: image, required: false, multiple: true }
-      - name: category
-        label: "Категория"
-        widget: relation
-        collection: site
-        file: categories
-        value_field: "categories.*.id"
-        display_fields: ["categories.*.title.ru"]
-        search_fields: ["categories.*.title.ru"]
-      - { name: collection, label: "Коллекция", widget: string, required: false }
-      - { name: price, label: "Цена (пусто — «по запросу»)", widget: number, required: false, value_type: float, min: 0 }
-      - { name: currency, label: "Валюта", widget: select, default: UZS, options: [UZS, USD, EUR] }
-      - { name: stock, label: "Наличие", widget: select, default: request, options: [{ label: "В наличии", value: available }, { label: "Под заказ", value: request }, { label: "Продано", value: sold }] }
-      - name: variants
-        label: "Варианты"
-        label_singular: "Вариант"
-        widget: list
-        required: false
-        summary: "{{fields.title.ru}}"
-        fields:
-          - { name: id, label: "Код варианта", widget: string, hint: "Например: white", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Латинские буквы, цифры и дефисы'] }
-          - name: title
-            label: "Название"
-            widget: object
-            fields:
-              - { name: ru, label: "Русский", widget: string, required: true }
-              - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
-              - { name: en, label: "English", widget: string, required: false }
-          - { name: sku, label: "Артикул", widget: string, required: false }
-          - { name: stock, label: "Наличие", widget: select, default: request, options: [{ label: "В наличии", value: available }, { label: "Под заказ", value: request }, { label: "Продано", value: sold }] }
-      - { name: sku, label: "Артикул", widget: string, required: false }
+        summary: "{{ru}}"
+        fields: *longTexts
       - name: material
         label: "Материал"
         widget: object
         required: false
         collapsed: true
-        fields:
+        summary: "{{ru}}"
+        fields: &shortTexts
           - { name: ru, label: "Русский", widget: string, required: false }
           - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
           - { name: en, label: "English", widget: string, required: false }
-      - { name: size, label: "Размер", widget: string, required: false }
-      - { name: edition, label: "Тираж", widget: string, required: false }
+      - { name: size, label: "Размер", widget: string, required: false, hint: "Например: 27 см" }
+      - { name: edition, label: "Тираж", widget: string, required: false, hint: "Например: 1 / 50" }
       - name: care
         label: "Уход"
         widget: object
         required: false
         collapsed: true
+        summary: "{{ru}}"
+        fields: *longTexts
+      - { name: collection, label: "Коллекция", widget: string, required: false, hint: "По ней работает фильтр в каталоге, поэтому пишите одинаково у всех товаров коллекции." }
+      - name: variants
+        label: "Варианты"
+        label_singular: "Вариант"
+        widget: list
+        required: false
+        collapsed: true
+        hint: "Нужны, только если покупатель выбирает цвет или размер."
+        summary: "{{title.ru}}"
         fields:
-          - { name: ru, label: "Русский", widget: text, required: false }
-          - { name: uz, label: "Oʻzbekcha", widget: text, required: false }
-          - { name: en, label: "English", widget: text, required: false }
+          - { name: id, label: "Код варианта", widget: string, hint: "Свой у каждого варианта, например: white", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Латинские буквы, цифры и дефисы'] }
+          - name: title
+            label: "Название"
+            widget: object
+            fields: *titleTexts
+          - { name: sku, label: "Артикул", widget: string, required: false }
+          - { name: stock, label: "Наличие", widget: select, default: request, options: *stockOptions }
+      - { name: sku, label: "Артикул", widget: string, required: false }
       - name: sourceArtwork
         label: "Картина-источник"
         widget: select
         required: false
-        hint: "Только если связь подтверждена"
-        options:
+        hint: "Только если связь подтверждена. На странице товара появится блок «Начало образа»."
+        options: &artworks
           - { label: "Самарканд Дарбоза", value: "samarkand-darboza" }
           - { label: "Дуальность", value: "duality" }
           - { label: "Гранатовое застолье", value: "pomegranate-feast" }
@@ -128,46 +163,34 @@ collections:
           - { label: "Сохраняя равновесие", value: "keeping-balance" }
           - { label: "Чёрная река", value: "black-river" }
           - { label: "Плод", value: "fruit" }
-      - { name: curated, label: "Показывать первым", widget: boolean, required: false, default: false }
-      - { name: publishedAt, label: "Дата публикации", widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
+      - { name: publishedAt, label: "Дата публикации", widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}", hint: "Чем новее дата, тем выше товар в каталоге." }
 
   - name: articles
     label: "Журнал"
     label_singular: "Статья"
+    icon: article
     folder: content/articles
     format: json
     extension: json
     identifier_field: title.ru
     summary: "{{title.ru}}"
+    editor: { preview: false }
+    thumbnail: image
+    preview_path: "ru/journal/{{slug}}/"
     slug:
       template: "{{fields.title.en}}"
+      editable: [create]
+      hint: "Адрес страницы статьи. Латинские буквы, цифры и дефисы"
       pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Латинские буквы, цифры и дефисы']
+    sortable_fields:
+      fields: [publishedAt, title.ru]
+      default: { field: publishedAt, direction: descending }
     fields:
       - name: title
         label: "Заголовок"
         widget: object
-        fields:
-          - { name: ru, label: "Русский", widget: string, required: true }
-          - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
-          - { name: en, label: "English", widget: string, required: false }
-      - name: description
-        label: "Краткое описание"
-        widget: object
-        required: false
-        collapsed: true
-        fields:
-          - { name: ru, label: "Русский", widget: text, required: false }
-          - { name: uz, label: "Oʻzbekcha", widget: text, required: false }
-          - { name: en, label: "English", widget: text, required: false }
-      - name: body
-        label: "Текст (абзацы через пустую строку)"
-        widget: object
-        required: false
-        collapsed: true
-        fields:
-          - { name: ru, label: "Русский", widget: text, required: false }
-          - { name: uz, label: "Oʻzbekcha", widget: text, required: false }
-          - { name: en, label: "English", widget: text, required: false }
+        hint: "Если узбекский или английский оставить пустым, сайт покажет русский текст."
+        fields: *titleTexts
       - name: topic
         label: "Рубрика"
         widget: select
@@ -178,104 +201,100 @@ collections:
           - { label: "Интервью", value: interviews }
           - { label: "События", value: events }
       - { name: image, label: "Обложка", widget: image, required: false }
+      - name: description
+        label: "Краткое описание"
+        widget: object
+        required: false
+        collapsed: true
+        summary: "{{ru}}"
+        fields: *longTexts
+      - name: body
+        label: "Текст"
+        widget: object
+        required: false
+        hint: "Между абзацами оставляйте пустую строку."
+        fields: *longTexts
       - { name: images, label: "Ещё фото", widget: image, required: false, multiple: true }
       - name: quote
         label: "Цитата"
         widget: object
         required: false
         collapsed: true
-        fields:
-          - { name: ru, label: "Русский", widget: text, required: false }
-          - { name: uz, label: "Oʻzbekcha", widget: text, required: false }
-          - { name: en, label: "English", widget: text, required: false }
+        summary: "{{ru}}"
+        fields: *longTexts
       - name: quoteAuthor
         label: "Автор цитаты"
         widget: object
         required: false
         collapsed: true
-        fields:
-          - { name: ru, label: "Русский", widget: string, required: false }
-          - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
-          - { name: en, label: "English", widget: string, required: false }
-      - { name: videoUrl, label: "Видео (YouTube или Vimeo)", widget: string, required: false }
+        summary: "{{ru}}"
+        fields: *shortTexts
+      - { name: videoUrl, label: "Видео", widget: string, required: false, hint: "Ссылка на ролик YouTube или Vimeo", pattern: ['^https://((www\.|m\.)?youtube\.com/(watch\?(\S+&)?v=|embed/|shorts/)[\w-]{11}|(www\.)?youtu\.be/[\w-]{11}|(www\.|player\.)?vimeo\.com/(video/)?[0-9]{6,12})([?&/#]\S*)?$', 'Ссылка на YouTube или Vimeo, начинающаяся с https://'] }
       - { name: sourceUrl, label: "Ссылка на первоисточник", widget: string, required: false, pattern: ['^https://\S+$', 'Полный адрес, начинающийся с https://'] }
       - { name: publishedAt, label: "Дата публикации", widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
 
-  - name: site
-    label: "Настройки сайта"
-    files:
-      - name: settings
-        label: "Контакты и Telegram"
-        file: content/settings.json
-        format: json
-        fields:
-          - { name: salesTelegram, label: "Telegram для заявок (@username)", widget: string, required: false }
-          - name: address
-            label: "Адрес"
-            widget: object
-            required: false
-            collapsed: true
-            fields:
-              - { name: ru, label: "Русский", widget: string, required: false }
-              - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
-              - { name: en, label: "English", widget: string, required: false }
-          - name: hours
-            label: "Часы работы"
-            widget: object
-            required: false
-            collapsed: true
-            fields:
-              - { name: ru, label: "Русский", widget: string, required: false }
-              - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
-              - { name: en, label: "English", widget: string, required: false }
-          - { name: phone, label: "Телефон", widget: string, required: false }
-          - { name: email, label: "E-mail", widget: string, required: false, type: email }
-          - { name: instagram, label: "Instagram", widget: string, required: false, pattern: ['^https://\S+$', 'Полный адрес, начинающийся с https://'] }
-          - { name: telegram, label: "Telegram-канал", widget: string, required: false, pattern: ['^https://\S+$', 'Полный адрес, начинающийся с https://'] }
-          - { name: mapUrl, label: "Ссылка на карту", widget: string, required: false, pattern: ['^https://\S+$', 'Полный адрес, начинающийся с https://'] }
-          - { name: latitude, label: "Широта", widget: number, required: false, value_type: float, min: -90, max: 90 }
-          - { name: longitude, label: "Долгота", widget: number, required: false, value_type: float, min: -180, max: 180 }
-          - { name: spacePhotos, label: "Фото пространства", widget: image, required: false, multiple: true }
-          - name: curatedArtworks
-            label: "Картины в ленте «Выбор Boburism»"
-            widget: select
-            multiple: true
-            min: 1
-            options:
-              - { label: "Самарканд Дарбоза", value: "samarkand-darboza" }
-              - { label: "Дуальность", value: "duality" }
-              - { label: "Гранатовое застолье", value: "pomegranate-feast" }
-              - { label: "Дувал", value: "duval" }
-              - { label: "Шахматы", value: "chess" }
-              - { label: "Сохраняя равновесие", value: "keeping-balance" }
-              - { label: "Чёрная река", value: "black-river" }
-              - { label: "Плод", value: "fruit" }
+singletons:
+  - name: settings
+    label: "Контакты и главная"
+    icon: contact_phone
+    file: content/settings.json
+    media_folder: /public/space
+    public_folder: /space
+    format: json
+    fields:
+      - { name: salesTelegram, label: "Telegram для заявок", widget: string, required: false, hint: "Сюда приходят сообщения с сайта, например @Madiyor_Suhochev", pattern: ['^(@?|https://t\.me/)[a-zA-Z][a-zA-Z0-9_]{4,31}$', 'Имя вида @username или ссылка https://t.me/username'] }
+      - { name: phone, label: "Телефон", widget: string, required: false }
+      - { name: email, label: "E-mail", widget: string, required: false, type: email }
+      - { name: instagram, label: "Instagram", widget: string, required: false, pattern: ['^https://\S+$', 'Полный адрес, начинающийся с https://'] }
+      - { name: telegram, label: "Telegram-канал", widget: string, required: false, pattern: ['^https://\S+$', 'Полный адрес, начинающийся с https://'] }
+      - name: address
+        label: "Адрес"
+        widget: object
+        required: false
+        fields: *shortTexts
+      - name: hours
+        label: "Часы работы"
+        widget: object
+        required: false
+        hint: "Например: Ежедневно 10:00–22:00"
+        fields: *shortTexts
+      - { name: mapUrl, label: "Ссылка на карту", widget: string, required: false, pattern: ['^https://\S+$', 'Полный адрес, начинающийся с https://'] }
+      - { name: latitude, label: "Широта", widget: number, required: false, value_type: float, min: -90, max: 90 }
+      - { name: longitude, label: "Долгота", widget: number, required: false, value_type: float, min: -180, max: 180 }
+      - { name: spacePhotos, label: "Фото пространства", widget: image, required: false, multiple: true }
+      - name: curatedArtworks
+        label: "Картины в ленте «Выбор Boburism»"
+        widget: select
+        multiple: true
+        min: 1
+        options: *artworks
+  - name: categories
+    label: "Категории каталога"
+    icon: category
+    file: content/categories.json
+    media_folder: /public/products
+    public_folder: /products
+    format: json
+    fields:
       - name: categories
-        label: "Категории каталога"
-        file: content/categories.json
-        format: json
+        label: "Категории"
+        label_singular: "Категория"
+        widget: list
+        root: true
+        min: 1
+        allow_remove: false
+        collapsed: true
+        hint: "Порядок здесь такой же, как на сайте. Категория без товаров сама исчезает с сайта, удалять её не нужно."
+        summary: "{{title.ru}}"
+        thumbnail: image
         fields:
-          - name: categories
-            label: "Категории"
-            label_singular: "Категория"
-            widget: list
-            root: true
-            min: 1
-            summary: "{{fields.title.ru}}"
-            fields:
-              - { name: id, label: "Код", widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Латинские буквы, цифры и дефисы'] }
-              - name: title
-                label: "Название"
-                widget: object
-                fields:
-                  - { name: ru, label: "Русский", widget: string, required: true }
-                  - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
-                  - { name: en, label: "English", widget: string, required: false }
-              - name: description
-                label: "Подпись"
-                widget: object
-                fields:
-                  - { name: ru, label: "Русский", widget: string, required: true }
-                  - { name: uz, label: "Oʻzbekcha", widget: string, required: false }
-                  - { name: en, label: "English", widget: string, required: false }
-              - { name: image, label: "Картинка", widget: image }
+          - name: title
+            label: "Название"
+            widget: object
+            fields: *titleTexts
+          - name: description
+            label: "Подпись"
+            widget: object
+            fields: *titleTexts
+          - { name: image, label: "Картинка", widget: image }
+          - { name: id, label: "Код", widget: string, hint: "Заполните у новой категории и больше не меняйте: по нему товары находят свою категорию.", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Латинские буквы, цифры и дефисы'] }

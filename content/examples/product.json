@@ -6,8 +6,8 @@
     "en": "A ceramic cup with a detail of the painting."
   },
   "body": { "ru": "Первый абзац истории предмета.\n\nВторой абзац.", "uz": "", "en": "" },
-  "image": "products/duality-cup.jpg",
-  "images": ["products/duality-cup-2.jpg"],
+  "image": "/products/duality-cup.jpg",
+  "images": ["/products/duality-cup-2.jpg"],
   "category": "ceramics",
   "collection": "Весна 2027",
   "price": 180000,

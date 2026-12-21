@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilov asarlari asosidagi BOBURISM toʻplami bloknoti.",
     "en": "A notebook from the BOBURISM collection, after Bobur Ismoilov’s works."
   },
-  "image": "products/notebook.jpg",
+  "image": "/products/notebook.jpg",
   "category": "objects",
+  "stock": "request",
   "price": 60000,
   "publishedAt": "2026-12-22"
 }

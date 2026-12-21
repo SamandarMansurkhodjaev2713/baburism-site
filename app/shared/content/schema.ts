@@ -87,6 +87,8 @@ export const productSchema = z
     care: localizedText,
     sourceArtwork: artworkSlug.optional(),
     curated: z.boolean().default(false),
+    /** Kept in the editor but absent from the site: no page, no card, no search result. */
+    hidden: z.boolean().default(false),
     publishedAt: z.iso.date(),
   })
   .refine(

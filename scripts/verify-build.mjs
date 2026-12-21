@@ -13,10 +13,13 @@ const check = (condition, message) => {
   if (!condition) problems.push(message);
 };
 
-const content = (folder) =>
-  readdirSync(new URL(`../content/${folder}/`, import.meta.url))
+const content = (folder) => {
+  const directory = new URL(`../content/${folder}/`, import.meta.url);
+  return readdirSync(directory)
     .filter((file) => file.endsWith(".json"))
+    .filter((file) => !JSON.parse(readFileSync(new URL(file, directory), "utf8")).hidden)
     .map((file) => file.slice(0, -".json".length));
+};
 
 const SECTIONS = ["", "about", "catalog", "favorites", "works", "journal", "visit", "privacy"];
 const expected = new Set([

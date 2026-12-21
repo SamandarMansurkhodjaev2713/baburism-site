@@ -9,6 +9,8 @@ export type Interview = {
   title: Localized;
   summary: Localized;
   image: string;
+  /** CSS object-position of the subject when the picture is cropped to a cover. */
+  imageFocus?: string;
 };
 
 export const INTERVIEWS: readonly Interview[] = [
@@ -58,5 +60,6 @@ export const INTERVIEWS: readonly Interview[] = [
       en: "On freedom, teachers and the artist's personal principles.",
     },
     image: "art/keeping-balance.jpg",
+    imageFocus: "49% 50%",
   },
 ];

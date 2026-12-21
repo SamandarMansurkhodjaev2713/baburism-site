@@ -1,3 +1,4 @@
+import type { CSSProperties, MouseEvent } from "react";
 import { artworkDimensions, artworkMedium, getArtwork, type ArtworkSlug } from "~/shared/content/artworks";
 import type { Localized } from "~/shared/i18n/locale";
 import { useLocale } from "~/shared/i18n/locale-context";
@@ -5,19 +6,20 @@ import { ArrowIcon } from "~/shared/ui/icons";
 import { SiteLink } from "../layout/site-link";
 import { ArtworkButton } from "./artwork-button";
 
-const PANORAMAS: ReadonlySet<string> = new Set<ArtworkSlug>(["samarkand-darboza", "keeping-balance"]);
-
-/** The editorial order of the Artworks page, which differs from the portfolio order. */
-const WORKS_ORDER: readonly ArtworkSlug[] = [
-  "samarkand-darboza",
-  "duality",
-  "pomegranate-feast",
-  "keeping-balance",
-  "black-river",
-  "duval",
-  "chess",
-  "fruit",
+/** The hang of the Artworks page: each row is one wall, a panorama gets a wall of its own. */
+const WALLS: ReadonlyArray<readonly ArtworkSlug[]> = [
+  ["samarkand-darboza"],
+  ["duality", "pomegranate-feast"],
+  ["keeping-balance"],
+  ["black-river", "duval"],
+  ["chess", "fruit"],
 ];
+
+/** The painting on the next page grows out of its place on the wall (see motion.css). */
+function travelToArtwork(event: MouseEvent<HTMLAnchorElement>) {
+  const image = event.currentTarget.closest("figure")?.querySelector<HTMLElement>(".art-button img");
+  if (image) image.style.viewTransitionName = "artwork-picture";
+}
 
 const messages = {
   title: { ru: "Произведения", uz: "Asarlar", en: "Artworks" },
@@ -37,25 +39,29 @@ export function WorksPage() {
         <p className="inner-intro">{t(messages.intro)}</p>
       </div>
       <div className="art-grid">
-        {WORKS_ORDER.map(getArtwork).map((artwork) => (
-          <figure
-            key={artwork.slug}
-            className={"reveal" + (PANORAMAS.has(artwork.slug) ? " work-panorama" : "")}
-          >
-            <ArtworkButton artwork={artwork} />
-            <figcaption>
-              <div>
-                <SiteLink to={`artwork/${artwork.slug}`}>
-                  {artwork.title[locale]}
-                  <ArrowIcon diagonal />
-                </SiteLink>
-                <span className="work-metadata">
-                  {artworkMedium(artwork, locale)} / {artworkDimensions(artwork, locale)}
-                </span>
-              </div>
-              <span className="work-year">{artwork.year}</span>
-            </figcaption>
-          </figure>
+        {WALLS.map((wall) => (
+          <div className="work-row" key={wall[0]}>
+            {wall.map(getArtwork).map((artwork) => (
+              <figure
+                key={artwork.slug}
+                style={{ "--ratio": artwork.image.width / artwork.image.height } as CSSProperties}
+              >
+                <ArtworkButton artwork={artwork} />
+                <figcaption>
+                  <div>
+                    <SiteLink to={`artwork/${artwork.slug}`} onNavigate={travelToArtwork}>
+                      {artwork.title[locale]}
+                      <ArrowIcon diagonal />
+                    </SiteLink>
+                    <span className="work-metadata">
+                      {artworkMedium(artwork, locale)} / {artworkDimensions(artwork, locale)}
+                    </span>
+                  </div>
+                  <span className="work-year">{artwork.year}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         ))}
       </div>
     </section>

@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilovning «Oq» asari asosidagi bezak likopchasi.",
     "en": "A decorative plate after Bobur Ismoilov’s painting “White”."
   },
-  "image": "products/white-plate.jpg",
+  "image": "/products/white-plate.jpg",
   "category": "porcelain",
+  "stock": "request",
   "price": 700000,
   "publishedAt": "2026-12-22"
 }

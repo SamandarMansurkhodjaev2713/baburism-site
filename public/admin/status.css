@@ -1,0 +1,77 @@
+/* Help link and publishing status, floating in the free corner under the editor's sidebar. */
+.site-status {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(300px, calc(100vw - 24px));
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+.site-status a {
+  color: inherit;
+}
+.site-status > * {
+  pointer-events: auto;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: #2b241f;
+  color: #f2efea;
+  border: 1px solid #f2efea2e;
+}
+.site-status > a {
+  font-weight: 400;
+  text-decoration: none !important;
+}
+.site-status > a:hover {
+  background: #453a31;
+}
+.site-status p {
+  margin: 0;
+}
+.site-status p::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #d9a441;
+}
+.site-status p[data-state="busy"]::before {
+  animation: status-pulse 1.4s ease-in-out infinite;
+}
+.site-status p[data-state="done"]::before {
+  background: #7fb069;
+}
+.site-status p[data-state="failed"] {
+  background: #6b2a22;
+}
+.site-status p[data-state="failed"]::before {
+  background: #ff9d8a;
+}
+@keyframes status-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 767px) {
+  /* The phone layout keeps its own bar at the bottom. */
+  .site-status {
+    bottom: 64px;
+  }
+  .site-status.is-inside > a {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-status p::before {
+    animation: none !important;
+  }
+}

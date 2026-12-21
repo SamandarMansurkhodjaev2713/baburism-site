@@ -9,8 +9,9 @@
     "uz": "Bobur Ismoilovning «Tea with lemon» asari asosidagi bezak likopchasi.",
     "en": "A decorative plate after Bobur Ismoilov’s painting “Tea with lemon”."
   },
-  "image": "products/tea-with-lemon-plate.jpg",
+  "image": "/products/tea-with-lemon-plate.jpg",
   "category": "porcelain",
+  "stock": "request",
   "price": 600000,
   "publishedAt": "2026-12-22"
 }

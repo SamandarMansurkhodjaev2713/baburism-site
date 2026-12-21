@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { getArtwork, type ArtworkSlug } from "~/shared/content/artworks";
 import { BrandLogo } from "~/shared/ui/brand-logo";
 import { useModalBehaviour } from "~/shared/hooks/use-modal-behaviour";
@@ -98,6 +98,7 @@ export function MainMenu({ onLanguageChange }: { onLanguageChange: (locale: Loca
               <div
                 className="menu-row"
                 key={entry.page}
+                style={{ "--i": index } as CSSProperties}
                 onMouseEnter={() => setPreview(entry.page)}
                 onFocus={() => setPreview(entry.page)}
               >
@@ -106,7 +107,7 @@ export function MainMenu({ onLanguageChange }: { onLanguageChange: (locale: Loca
                   aria-current={section === entry.page ? "page" : undefined}
                   className={"menu-link " + (section === entry.page ? "current" : "")}
                 >
-                  <span style={{ animationDelay: `${80 + index * 35}ms` }}>{t(entry.label)}</span>
+                  <span>{t(entry.label)}</span>
                   <ArrowIcon diagonal />
                 </SiteLink>
               </div>
@@ -129,7 +130,8 @@ export function MainMenu({ onLanguageChange }: { onLanguageChange: (locale: Loca
               );
             })}
           </div>
-          <div className="menu-preview-text">
+          {/* A new key replays the caption's arrival when the painting changes. */}
+          <div className="menu-preview-text" key={preview}>
             <p>{t(current.description)}</p>
             <span>{getArtwork(current.art).title[locale]}</span>
           </div>
