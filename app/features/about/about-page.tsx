@@ -34,9 +34,9 @@ const messages = {
   ideaChapter: { ru: "Идея пространства", uz: "Makon gʻoyasi", en: "The idea of the space" },
   philosophyHeading: { ru: "Сначала произведение", uz: "Avval asar", en: "The artwork comes first" },
   philosophyBody: {
-    ru: "Всё начинается с внимательного взгляда. Сюжет, жест, цвет или небольшая деталь могут стать началом личной истории. Будущая коллекция предметов продолжит эту связь с искусством.",
-    uz: "Hammasi diqqat bilan qarashdan boshlanadi. Syujet, imo-ishora, rang yoki kichik bir detal shaxsiy hikoyaning boshlanishi boʻlishi mumkin. Kelajakdagi buyumlar kolleksiyasi sanʼat bilan shu aloqani davom ettiradi.",
-    en: "It begins with a closer look. A scene, a gesture, a colour or a small detail can become part of a personal story. The future collection of objects will continue this connection with art.",
+    ru: "Всё начинается с внимательного взгляда. Сюжет, жест, цвет или небольшая деталь могут стать началом личной истории. Коллекция предметов продолжает эту связь с искусством.",
+    uz: "Hammasi diqqat bilan qarashdan boshlanadi. Syujet, imo-ishora, rang yoki kichik bir detal shaxsiy hikoyaning boshlanishi boʻlishi mumkin. Buyumlar kolleksiyasi sanʼat bilan shu aloqani davom ettiradi.",
+    en: "It begins with a closer look. A scene, a gesture, a colour or a small detail can become part of a personal story. The collection of objects continues this connection with art.",
   },
   philosophySecondary: {
     ru: "У произведения может быть несколько прочтений. Мы оставляем место для вашего.",
