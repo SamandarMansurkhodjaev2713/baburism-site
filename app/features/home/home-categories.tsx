@@ -18,7 +18,16 @@ export function HomeCategories() {
           key={category.id}
         >
           <div className="home-category-image">
-            <ShopImage src={category.image} alt="" sizes="(max-width: 700px) 46vw, 24vw" />
+            {/* On phones the tiles go in pairs; an odd last one takes the whole row. */}
+            <ShopImage
+              src={category.image}
+              alt=""
+              sizes={
+                categories.length % 2 && index === categories.length - 1
+                  ? "(max-width: 700px) 92vw, 30vw"
+                  : "(max-width: 700px) 46vw, 30vw"
+              }
+            />
           </div>
           <div className="home-category-copy">
             <h3>{text(category.title)}</h3>
