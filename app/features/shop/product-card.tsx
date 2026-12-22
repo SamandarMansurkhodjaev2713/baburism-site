@@ -36,7 +36,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
           aria-label={title}
           onNavigate={travelToProduct}
         >
-          <ShopImage src={product.image} alt={title} eager={eager} />
+          <ShopImage src={product.image} alt={title} eager={eager} sizes="(max-width: 700px) 46vw, 25vw" />
         </SiteLink>
         <button
           className="shop-heart"

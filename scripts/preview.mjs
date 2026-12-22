@@ -75,6 +75,7 @@ const server = createServer((request, response) => {
   notFound();
 });
 
-server.listen(PORT, () => {
+// This computer only: the preview is not meant for the local network.
+server.listen(PORT, "localhost", () => {
   console.log(`Serving ${OUTPUT_DIR}\n  http://localhost:${PORT}${siteConfig.basePath}`);
 });

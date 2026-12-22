@@ -3,9 +3,9 @@ import { ARTIST_PORTRAIT, artworkMedium, getArtwork } from "~/shared/content/art
 import { common } from "~/shared/i18n/common-messages";
 import type { Localized } from "~/shared/i18n/locale";
 import { useLocale } from "~/shared/i18n/locale-context";
-import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon } from "~/shared/ui/icons";
 import { TitleLines } from "~/shared/ui/title-lines";
+import { responsiveImage } from "~/shared/ui/responsive-image";
 import { ArtworkButton } from "../artworks/artwork-button";
 import { useShell } from "../layout/shell-context";
 import { SiteLink } from "../layout/site-link";
@@ -119,7 +119,12 @@ function OpeningArt() {
         }
         aria-label={t(messages.viewSpace)}
       >
-        <img src={publicAsset(spacePhoto)} alt={spaceName} loading="eager" fetchPriority="high" />
+        <img
+          {...responsiveImage(spacePhoto, "(max-width: 900px) 135vw, 64vw")}
+          alt={spaceName}
+          loading="eager"
+          fetchPriority="high"
+        />
         <span className="art-action">
           {t(common.viewWhole)}
           <ArrowIcon diagonal />
@@ -166,7 +171,7 @@ export function AboutPage() {
       </section>
       <section className="artist-section section" id="artist" data-chapter={t(common.artistName)}>
         <img
-          src={publicAsset(ARTIST_PORTRAIT.path)}
+          {...responsiveImage(ARTIST_PORTRAIT.path, "auto, (max-width: 900px) 92vw, 46vw")}
           alt={t(common.artistName)}
           width={ARTIST_PORTRAIT.width}
           height={ARTIST_PORTRAIT.height}

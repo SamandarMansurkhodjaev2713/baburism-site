@@ -1,6 +1,7 @@
 import { common } from "~/shared/i18n/common-messages";
 import { useLocale } from "~/shared/i18n/locale-context";
 import { publicAsset } from "~/shared/routing/urls";
+import { imageSrcSet, responsiveImage } from "~/shared/ui/responsive-image";
 import type { HeroSlide } from "./hero-slides";
 import { useViewSlide } from "./hero";
 import { homeMessages } from "./messages";
@@ -15,12 +16,13 @@ export function IntroArtwork({ slide }: { slide: HeroSlide }) {
         <picture>
           <source
             media="(max-width:700px)"
-            srcSet={publicAsset(slide.mobile.src)}
+            srcSet={imageSrcSet(slide.mobile.src) ?? publicAsset(slide.mobile.src)}
+            sizes="92vw"
             width={slide.mobile.width}
             height={slide.mobile.height}
           />
           <img
-            src={publicAsset(slide.desktop.src)}
+            {...responsiveImage(slide.desktop.src, "46vw")}
             width={slide.desktop.width}
             height={slide.desktop.height}
             alt={t(homeMessages.openingArtwork)}

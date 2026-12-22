@@ -4,6 +4,7 @@ import { useLocale } from "~/shared/i18n/locale-context";
 import { isCompactViewport } from "~/shared/dom";
 import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon, HeroStepIcon } from "~/shared/ui/icons";
+import { imageSrcSet, responsiveImage } from "~/shared/ui/responsive-image";
 import { artworkGallery } from "../artworks/artwork-gallery";
 import { useShell } from "../layout/shell-context";
 import { SiteLink } from "../layout/site-link";
@@ -85,12 +86,13 @@ export function Hero({ slides, index, onChange }: HeroProps) {
           >
             <source
               media="(max-width:700px)"
-              srcSet={publicAsset(slide.mobile.src)}
+              srcSet={imageSrcSet(slide.mobile.src) ?? publicAsset(slide.mobile.src)}
+              sizes={`${Math.round((slide.mobile.width / slide.mobile.height) * 100)}vh`}
               width={slide.mobile.width}
               height={slide.mobile.height}
             />
             <img
-              src={publicAsset(slide.desktop.src)}
+              {...responsiveImage(slide.desktop.src, "44vw")}
               alt=""
               width={slide.desktop.width}
               height={slide.desktop.height}

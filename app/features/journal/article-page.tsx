@@ -1,8 +1,8 @@
 import { articles, type Article } from "~/shared/content";
 import { common } from "~/shared/i18n/common-messages";
 import { useLocale } from "~/shared/i18n/locale-context";
-import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon } from "~/shared/ui/icons";
+import { responsiveImage } from "~/shared/ui/responsive-image";
 import { useShell } from "../layout/shell-context";
 import { SiteLink } from "../layout/site-link";
 import { journalMessages, TOPIC_NAMES } from "./messages";
@@ -32,7 +32,13 @@ export function ArticlePage({ article }: { article: Article }) {
       <h1 className="expressive">{title}</h1>
       <p className="article-topic">{t(TOPIC_NAMES[article.topic])}</p>
       <p className="lead">{text(article.description)}</p>
-      {article.image && <img src={publicAsset(article.image)} alt={title} loading="eager" />}
+      {article.image && (
+        <img
+          {...responsiveImage(article.image, "(max-width: 900px) 92vw, 70vw")}
+          alt={title}
+          loading="eager"
+        />
+      )}
       <div className="article-body">
         {text(article.body)
           .split("\n\n")
@@ -55,7 +61,11 @@ export function ArticlePage({ article }: { article: Article }) {
               aria-label={`${t(journalMessages.viewImage)} ${index + 1}`}
               onClick={() => openLightbox(image, gallery)}
             >
-              <img src={publicAsset(image.src)} alt={`${title} / ${index + 1}`} loading="lazy" />
+              <img
+                {...responsiveImage(image.src, "auto, (max-width: 900px) 92vw, 46vw")}
+                alt={`${title} / ${index + 1}`}
+                loading="lazy"
+              />
             </button>
           ))}
         </div>
@@ -78,7 +88,13 @@ export function ArticlePage({ article }: { article: Article }) {
           <h2>{t(journalMessages.keepReading)}</h2>
           {related.map((item) => (
             <SiteLink key={item.slug} to={`journal/${item.slug}`}>
-              {item.image && <img src={publicAsset(item.image)} alt="" loading="lazy" />}
+              {item.image && (
+                <img
+                  {...responsiveImage(item.image, "auto, (max-width: 700px) 92vw, 30vw")}
+                  alt=""
+                  loading="lazy"
+                />
+              )}
               <span>{text(item.title)}</span>
               <ArrowIcon />
             </SiteLink>

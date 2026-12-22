@@ -30,13 +30,15 @@ export function NotFoundPage({
 }) {
   const home = localePath(locale);
   const notFound = kind === "not-found";
+  const title = (notFound ? messages.notFoundTitle : messages.errorTitle)[locale];
   return (
     <main className="not-found-page" lang={locale}>
+      <title>{`${title} · Boburism`}</title>
       <Link to={home} className="wordmark">
         <BrandLogo />
       </Link>
       {notFound && <p className="not-found-code">404</p>}
-      <h1>{(notFound ? messages.notFoundTitle : messages.errorTitle)[locale]}</h1>
+      <h1>{title}</h1>
       <p>{(notFound ? messages.notFoundBody : messages.errorBody)[locale]}</p>
       <Link to={home} className="text-link">
         {messages.home[locale]}

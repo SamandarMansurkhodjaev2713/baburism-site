@@ -2,8 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { articles, type ArticleTopic } from "~/shared/content";
 import { common } from "~/shared/i18n/common-messages";
 import { useLocale } from "~/shared/i18n/locale-context";
-import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon } from "~/shared/ui/icons";
+import { responsiveImage } from "~/shared/ui/responsive-image";
 import { SiteLink } from "../layout/site-link";
 import { INTERVIEWS } from "./interviews";
 import { journalMessages, TOPIC_NAMES } from "./messages";
@@ -81,7 +81,11 @@ export function JournalCards({ full = false, topic = "all", onTopicChange }: Jou
           <>
             {card.image && (
               <div className="journal-image" style={{ "--focus": card.imageFocus } as CSSProperties}>
-                <img src={publicAsset(card.image)} alt={card.imageAlt} loading="lazy" />
+                <img
+                  {...responsiveImage(card.image, "auto, (max-width: 700px) 92vw, 46vw")}
+                  alt={card.imageAlt}
+                  loading="lazy"
+                />
               </div>
             )}
             <div className="journal-card-copy">

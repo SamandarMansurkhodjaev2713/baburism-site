@@ -7,7 +7,7 @@
 :root {
   --paper: #f2efea;
   --ink: #332b24;
-  --muted: #746a60;
+  --muted: #685e55;
   --line: #cec7bc;
   --sand: #d8c8ad;
   --rust: #985538;
@@ -4900,7 +4900,7 @@ main {
   line-height: 1.5;
 }
 .intro-whole figcaption > span:last-child {
-  color: #706251;
+  color: #645843;
 }
 
 @media (min-width: 1600px) {

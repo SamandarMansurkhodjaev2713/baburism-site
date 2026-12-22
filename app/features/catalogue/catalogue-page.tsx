@@ -181,7 +181,11 @@ export function CataloguePage() {
           ) : products.length === 0 ? (
             <div className="catalog-coming">
               <div className="catalog-coming-art">
-                <ShopImage src={comingArtwork.image.path} alt={t(catalogueMessages.comingArtwork)} />
+                <ShopImage
+                  src={comingArtwork.image.path}
+                  alt={t(catalogueMessages.comingArtwork)}
+                  sizes="(max-width: 900px) 92vw, 50vw"
+                />
               </div>
               <div>
                 <h3>{t(catalogueMessages.comingTitle)}</h3>

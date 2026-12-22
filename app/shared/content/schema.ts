@@ -3,6 +3,9 @@ import { ARTWORK_SLUGS } from "./artworks";
 import { telegramUsername } from "./telegram";
 import { getVideoEmbedUrl } from "./video";
 
+// Zod otherwise probes `new Function`, which the Content Security Policy forbids.
+z.config({ jitless: true });
+
 /** Slugs double as public IDs in favourites links, so they stay URL-safe and short. */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const slug = z

@@ -216,7 +216,7 @@ function SavedRow({ item, checked, onCheck, onVariant, onRemove }: SavedRowProps
       {product ? (
         <>
           <SiteLink to={`product/${product.slug}`} className="shop-saved-image">
-            <ShopImage src={product.image} alt={title} />
+            <ShopImage src={product.image} alt={title} sizes="(max-width: 700px) 40vw, 20vw" />
           </SiteLink>
           <div className="shop-saved-info">
             <SiteLink to={`product/${product.slug}`}>

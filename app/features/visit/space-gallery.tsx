@@ -1,7 +1,7 @@
 import { settings } from "~/shared/content";
 import { common } from "~/shared/i18n/common-messages";
 import { useLocale } from "~/shared/i18n/locale-context";
-import { publicAsset } from "~/shared/routing/urls";
+import { responsiveImage } from "~/shared/ui/responsive-image";
 import { useShell } from "../layout/shell-context";
 
 /** Repeating editorial rhythm after the opening view: tall + wide, two halves, one panorama. */
@@ -34,7 +34,12 @@ export function SpaceGallery({ skip = 0 }: SpaceGalleryProps) {
           onClick={() => openLightbox(photo, gallery)}
           aria-label={t(common.viewSpacePhoto)}
         >
-          <img src={publicAsset(photo.src)} loading="lazy" alt={title} />
+          <img
+            {...responsiveImage(photo.src, "(max-width: 700px) 135vw, 64vw")}
+            loading={hasLead && index === 0 ? "eager" : "lazy"}
+            fetchPriority={hasLead && index === 0 ? "high" : "auto"}
+            alt={title}
+          />
         </button>
       ))}
     </div>

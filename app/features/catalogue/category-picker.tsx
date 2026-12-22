@@ -18,7 +18,7 @@ type CategoryPickerProps = {
 function CategoryPicture({ image }: { image: string }) {
   return (
     <span className="catalog-category-picture">
-      {image ? <ShopImage src={image} alt="" /> : <CategoryGridIcon />}
+      {image ? <ShopImage src={image} alt="" sizes="64px" /> : <CategoryGridIcon />}
     </span>
   );
 }

@@ -2,8 +2,8 @@ import { settings } from "~/shared/content";
 import { common } from "~/shared/i18n/common-messages";
 import type { Localized } from "~/shared/i18n/locale";
 import { useLocale } from "~/shared/i18n/locale-context";
-import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon } from "~/shared/ui/icons";
+import { responsiveImage } from "~/shared/ui/responsive-image";
 import { SiteLink } from "../layout/site-link";
 import { useShell } from "../layout/shell-context";
 import { homeMessages } from "./messages";
@@ -51,14 +51,18 @@ export function HomeSpace() {
           onClick={() => openLightbox(hall, gallery)}
           aria-label={t(common.viewSpacePhoto)}
         >
-          <img src={publicAsset(hall.src)} loading="lazy" alt={title} />
+          <img {...responsiveImage(hall.src, "max(100vw, 720px)")} loading="lazy" alt={title} />
         </button>
       )}
       <div className="home-space-stops">
         {STOPS.map((stop) => (
           <SiteLink to={stop.to} className="home-space-stop" key={stop.image}>
             <span className="home-space-image">
-              <img src={publicAsset(stop.image)} loading="lazy" alt="" />
+              <img
+                {...responsiveImage(stop.image, "auto, (max-width: 700px) 92vw, 36vw")}
+                loading="lazy"
+                alt=""
+              />
             </span>
             <span className="home-space-caption">
               <span className="home-space-title">{stop.title[locale]}</span>

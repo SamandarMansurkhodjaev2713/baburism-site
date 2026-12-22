@@ -37,7 +37,14 @@ const actual = new Set(prerenderedRoutes());
 for (const route of expected) check(actual.has(route), `Missing page: /${route}`);
 for (const route of actual) check(expected.has(route), `Unexpected page: /${route}`);
 
-for (const file of ["404.html", ".nojekyll", "favicon.svg", "admin/index.html", "admin/config.yml"]) {
+for (const file of [
+  "404.html",
+  ".nojekyll",
+  "favicon.svg",
+  "admin/index.html",
+  "admin/config.yml",
+  "admin/cms/sveltia-cms.js",
+]) {
   check(existsSync(join(OUTPUT_DIR, file)), `Missing file: ${file}`);
 }
 check(
@@ -55,6 +62,10 @@ for (const route of actual) {
 
   check(/<title>[^<]+<\/title>/.test(html), `${where}: no <title>.`);
   check(/<meta name="description" content="[^"]+"/.test(html), `${where}: no description.`);
+  check(
+    html.includes('<head><meta http-equiv="Content-Security-Policy"'),
+    `${where}: no Content Security Policy.`,
+  );
   check(/<h1[ >]/.test(html) || route === "", `${where}: no <h1>.`);
   if (parts) {
     check(html.startsWith(`<!DOCTYPE html><html lang="${parts.language}"`), `${where}: wrong <html lang>.`);

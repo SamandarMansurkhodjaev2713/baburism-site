@@ -103,7 +103,11 @@ export function CuratedRibbon() {
                     aria-hidden={repeat ? true : undefined}
                   >
                     <div>
-                      <ShopImage src={item.image} alt={repeat ? "" : item.title} />
+                      <ShopImage
+                        src={item.image}
+                        alt={repeat ? "" : item.title}
+                        sizes={`(max-width: 700px) ${Math.round(item.ratio * 160)}px, ${Math.round(item.ratio * 340)}px`}
+                      />
                     </div>
                     <p>{item.title}</p>
                     <span>{item.meta}</span>

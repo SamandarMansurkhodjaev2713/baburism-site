@@ -5,8 +5,8 @@ import { useModalBehaviour } from "~/shared/hooks/use-modal-behaviour";
 import { LOCALES, type Locale, type Localized } from "~/shared/i18n/locale";
 import { useLocale } from "~/shared/i18n/locale-context";
 import { common } from "~/shared/i18n/common-messages";
-import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon, CloseIcon } from "~/shared/ui/icons";
+import { responsiveImage } from "~/shared/ui/responsive-image";
 import { DeveloperCredit } from "./developer-credit";
 import { layoutMessages, menuDescriptions } from "./messages";
 import { useShell, type PageId } from "./shell-context";
@@ -66,6 +66,9 @@ export function MainMenu({ onLanguageChange }: { onLanguageChange: (locale: Loca
   const [preview, setPreview] = useState<PageId>(
     MENU.some((entry) => entry.page === section) ? section : "home",
   );
+  // A closed menu loads only the painting it will open with; the others wait for the first opening.
+  const [opened, setOpened] = useState(false);
+  if (menuOpen && !opened) setOpened(true);
   const current = MENU.find((entry) => entry.page === preview) ?? MENU[0]!;
 
   useModalBehaviour(menuOpen, container, closeMenu);
@@ -116,12 +119,12 @@ export function MainMenu({ onLanguageChange }: { onLanguageChange: (locale: Loca
         </div>
         <aside className="menu-art-preview">
           <div className="menu-art-stack">
-            {MENU.map((entry) => {
+            {MENU.filter((entry) => opened || entry.page === preview).map((entry) => {
               const artwork = getArtwork(entry.art);
               return (
                 <img
                   key={entry.page}
-                  src={publicAsset(artwork.image.path)}
+                  {...responsiveImage(artwork.image.path, "60vw")}
                   alt={artwork.title[locale]}
                   className={entry.page === preview ? "active" : ""}
                   aria-hidden={entry.page !== preview}

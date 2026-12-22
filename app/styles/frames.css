@@ -66,6 +66,9 @@
   .baburism .art-grid .art-action {
     display: none;
   }
+  .artwork-page > .art-button .art-action {
+    color: var(--paper);
+  }
 }
 
 /* ---------- Curated ribbon: a hanging rail, equal heights and natural widths ---------- */

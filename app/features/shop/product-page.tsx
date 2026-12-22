@@ -84,7 +84,7 @@ export function ProductPage({ product }: { product: Product }) {
             disabled={!pictures.length}
             aria-label={`${t(productMessages.viewImage)}: ${title}`}
           >
-            <ShopImage src={picture} alt={title} eager />
+            <ShopImage src={picture} alt={title} eager sizes="(max-width: 900px) 92vw, 50vw" />
             <span className="shop-picture-action">
               {t(productMessages.view)}
               <ShopArrowIcon />
@@ -99,7 +99,7 @@ export function ProductPage({ product }: { product: Product }) {
                   aria-pressed={index === pictureIndex}
                   onClick={() => setPictureIndex(index)}
                 >
-                  <ShopImage src={src} alt="" />
+                  <ShopImage src={src} alt="" sizes="96px" />
                 </button>
               ))}
             </div>
@@ -140,7 +140,11 @@ export function ProductPage({ product }: { product: Product }) {
       {source && (
         <div className="shop-provenance">
           <button onClick={() => openLightbox(artworkImage(source, locale), artworkGallery(locale))}>
-            <ShopImage src={source.image.path} alt={source.title[locale]} />
+            <ShopImage
+              src={source.image.path}
+              alt={source.title[locale]}
+              sizes="(max-width: 900px) 92vw, 40vw"
+            />
           </button>
           <div>
             <h2>{t(productMessages.imageOrigin)}</h2>

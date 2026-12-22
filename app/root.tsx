@@ -72,6 +72,10 @@ export function HydrateFallback() {
 export function ErrorBoundary() {
   const error = useRouteError();
   const { pathname } = useLocation();
-  const kind = isRouteErrorResponse(error) && error.status === 404 ? "not-found" : "error";
+  // `routes/unmatched.tsx` throws while rendering, so its Response arrives here unwrapped.
+  const kind =
+    (isRouteErrorResponse(error) || error instanceof Response) && error.status === 404
+      ? "not-found"
+      : "error";
   return <NotFoundPage locale={localeFromPath(pathname)} kind={kind} />;
 }

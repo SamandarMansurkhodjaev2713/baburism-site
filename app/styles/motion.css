@@ -114,6 +114,13 @@ img.media-fade.is-pending {
   opacity: 0;
   filter: blur(6px);
 }
+/* Blurring many cards at once costs a phone its smooth scroll; there the pictures only fade. */
+@media (max-width: 700px) {
+  img.media-fade,
+  img.media-fade.is-pending {
+    filter: none;
+  }
+}
 
 /* ---------- Objects: a slow lift on hover, a closer look without leaving the card ---------- */
 

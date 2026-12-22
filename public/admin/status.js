@@ -1,13 +1,15 @@
 /*
- * Tells the editor what happens after "Save": the site is rebuilt by GitHub and appears a few minutes
- * later. Reads only the public list of builds, without the editor's token.
+ * Tells the editor what happens after "Save": the site is rebuilt by GitHub and appears a minute or
+ * two later. Reads only the public list of builds, without the editor's token.
  */
 (() => {
   const RUNS =
     "https://api.github.com/repos/SamandarMansurkhodjaev2713/baburism-site/actions/workflows/deploy.yml/runs?branch=main&per_page=1";
   // Anonymous requests are limited to 60 an hour, so an idle editor asks rarely.
   const IDLE = 150_000;
-  const BUSY = 40_000;
+  const BUSY = 25_000;
+  // A build starts a few seconds after the editor returns from a saved entry to the list.
+  const AFTER_ENTRY = 8_000;
   const LIMITED = 900_000;
   const DONE_VISIBLE = 15_000;
 
@@ -28,7 +30,14 @@
     box.classList.toggle("is-inside", inside);
     help.textContent = inside ? "Инструкция" : "Как войти: пошаговая инструкция";
   };
-  addEventListener("hashchange", showHelp);
+  const isEntry = (url) => /#\/collections\/[^/]+\/(?:entries\/|new)/.test(url);
+  addEventListener("hashchange", (event) => {
+    showHelp();
+    if (isEntry(event.oldURL) && !isEntry(event.newURL)) {
+      clearTimeout(timer);
+      timer = setTimeout(check, AFTER_ENTRY);
+    }
+  });
   showHelp();
 
   let wasBusy = false;
@@ -58,7 +67,7 @@
         if (run && run.status !== "completed") {
           wasBusy = true;
           next = BUSY;
-          say("busy", "Сайт обновляется. Обычно это занимает 3–5 минут.");
+          say("busy", "Сайт обновляется. Обычно это занимает 1–2 минуты.");
         } else if (run?.conclusion === "failure") {
           wasBusy = false;
           say(

@@ -18,7 +18,7 @@ export function HomeCategories() {
           key={category.id}
         >
           <div className="home-category-image">
-            <ShopImage src={category.image} alt="" />
+            <ShopImage src={category.image} alt="" sizes="(max-width: 700px) 46vw, 24vw" />
           </div>
           <div className="home-category-copy">
             <h3>{text(category.title)}</h3>

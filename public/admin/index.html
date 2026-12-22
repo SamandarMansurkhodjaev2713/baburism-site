@@ -2,19 +2,36 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
+    <!-- 'unsafe-inline' is only for styles. unpkg.com serves the interface translations and the converters
+         that turn phone photos into WebP; the editor's own code comes from this site. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self' blob: 'wasm-unsafe-eval' https://unpkg.com;
+        style-src 'self' 'unsafe-inline';
+        font-src 'self' https://cdn.jsdelivr.net;
+        img-src 'self' blob: data: https:;
+        media-src 'self' blob:;
+        frame-src blob:;
+        worker-src 'self' blob:;
+        connect-src 'self' blob: data: https://unpkg.com https://cdn.jsdelivr.net https://api.github.com https://www.githubstatus.com https://boburism-login.sam4k27.workers.dev wss://boburism-login.sam4k27.workers.dev;
+        manifest-src 'self' blob:;
+        object-src 'none';
+        base-uri 'none';
+        form-action 'self';
+      "
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Boburism: редактор</title>
     <link rel="icon" href="../favicon.svg" />
     <link rel="stylesheet" href="status.css" />
+    <script src="guard.js"></script>
   </head>
   <body>
-    <!-- Sveltia CMS. The version is pinned and hash-checked: this page handles a GitHub token. -->
-    <script
-      src="https://unpkg.com/@sveltia/cms@5.16.0/dist/sveltia-cms.js"
-      integrity="sha384-0nKe87zAWbKR4qD6a72e89lGqPuaeqdJfwaElrymk0ylZcgOk3kb4In9BUy6QVSt"
-      crossorigin="anonymous"
-    ></script>
+    <!-- Sveltia CMS, copied from the npm package by scripts/finalize-build.mjs. -->
+    <script src="cms/sveltia-cms.js"></script>
     <script src="status.js" defer></script>
   </body>
 </html>

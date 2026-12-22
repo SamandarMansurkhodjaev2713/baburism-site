@@ -1,15 +1,19 @@
 import type { Artwork } from "~/shared/content/artworks";
 import { useLocale } from "~/shared/i18n/locale-context";
 import { common } from "~/shared/i18n/common-messages";
-import { publicAsset } from "~/shared/routing/urls";
 import { ArrowIcon } from "~/shared/ui/icons";
+import { responsiveImage } from "~/shared/ui/responsive-image";
 import { useShell } from "../layout/shell-context";
 import { artworkGallery, artworkImage } from "./artwork-gallery";
 
-type ArtworkButtonProps = { artwork: Artwork; eager?: boolean };
+type ArtworkButtonProps = { artwork: Artwork; eager?: boolean; sizes?: string };
 
 /** A painting that opens in the lightbox; a "View artwork" label follows the mouse over it. */
-export function ArtworkButton({ artwork, eager = false }: ArtworkButtonProps) {
+export function ArtworkButton({
+  artwork,
+  eager = false,
+  sizes = "(max-width: 900px) 92vw, 60vw",
+}: ArtworkButtonProps) {
   const { locale, t } = useLocale();
   const { openLightbox, showArtCursor, hideArtCursor } = useShell();
   const title = artwork.title[locale];
@@ -23,7 +27,7 @@ export function ArtworkButton({ artwork, eager = false }: ArtworkButtonProps) {
       onPointerLeave={hideArtCursor}
     >
       <img
-        src={publicAsset(artwork.image.path)}
+        {...responsiveImage(artwork.image.path, eager ? sizes : `auto, ${sizes}`)}
         width={artwork.image.width}
         height={artwork.image.height}
         alt={title}
