@@ -2,16 +2,18 @@
   "title": {
     "ru": "Керамические вазы",
     "uz": "Sopol guldonlar",
-    "en": "Ceramic vases"
+    "en": "Ceramic vases test"
   },
+  "image": "/products/ceramic-vases.jpg",
+  "category": "ceramics",
+  "currency": "UZS",
+  "stock": "request",
+  "hidden": true,
+  "curated": false,
   "description": {
     "ru": "Коллекция керамических ваз, в которых художественный мир Бобура Исмоилова находит новое воплощение.",
     "uz": "Bobur Ismoilovning badiiy olami yangicha talqin topgan sopol guldonlar toʻplami.",
     "en": "A collection of ceramic vases that give Bobur Ismoilov’s artistic world a new form."
   },
-  "image": "/products/ceramic-vases.jpg",
-  "category": "ceramics",
-  "stock": "request",
-  "publishedAt": "2026-12-22",
-  "hidden": true
+  "publishedAt": "2026-12-22"
 }
