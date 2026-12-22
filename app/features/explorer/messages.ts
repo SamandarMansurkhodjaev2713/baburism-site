@@ -67,7 +67,7 @@ export const explorerMessages = {
     en: "An invitation to look closely. The interpretation is yours.",
   },
   continuationTitle: {
-    ru: "Откуда начинается предмет",
+    ru: "С чего начинается предмет",
     uz: "Buyum nimadan boshlanadi",
     en: "Where an object begins",
   },

@@ -5,10 +5,9 @@ export const layoutMessages = {
   homeLink: { ru: "Boburism, главная", uz: "Boburism, bosh sahifa", en: "Boburism, home" },
   mainNavigation: { ru: "Основная навигация", uz: "Asosiy navigatsiya", en: "Main navigation" },
   exploreSpace: { ru: "Исследуйте пространство", uz: "Makon bilan tanishing", en: "Explore the space" },
-  journalMenu: { ru: "Journal", uz: "Journal", en: "Journal" },
   artistArchive: { ru: "Архив художника", uz: "Rassom arxivi", en: "Artist’s archive" },
   backToTop: { ru: "Наверх", uz: "Yuqoriga", en: "Back to top" },
-  favoritesCount: { ru: "Избранное", uz: "Saralanganlar", en: "Favorites" },
+  favoritesCount: { ru: "Избранное", uz: "Saralanganlar", en: "Favourites" },
 } as const satisfies Record<string, Localized>;
 
 /** Menu entries: a route, a painting that previews it, and a short description. */
@@ -30,7 +29,7 @@ export const menuDescriptions = {
   },
   favorites: {
     ru: "Ваша личная подборка предметов",
-    uz: "Buyumlarning shaxsiy tanlovingiz",
+    uz: "Siz tanlagan buyumlar",
     en: "Your personal selection of objects",
   },
   works: { ru: "Знакомство с живописью", uz: "Rangtasvir bilan tanishuv", en: "An encounter with painting" },

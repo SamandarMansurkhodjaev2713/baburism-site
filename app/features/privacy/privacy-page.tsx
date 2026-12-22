@@ -7,7 +7,7 @@ const messages = {
   title: { ru: "Ваши данные", uz: "Maʼlumotlaringiz", en: "Your information" },
   messages: {
     ru: "Сайт не хранит сообщения. Форма и подборка готовят текст, который открывается в Telegram: вы видите его целиком и отправляете сами. Дальше переписка подчиняется правилам Telegram.",
-    uz: "Sayt xabarlarni saqlamaydi. Shakl va tanlov Telegramda ochiladigan matnni tayyorlaydi: uni toʻliq koʻrasiz va oʻzingiz yuborasiz. Keyingi yozishmalar Telegram qoidalariga boʻysunadi.",
+    uz: "Sayt xabarlarni saqlamaydi. Forma va tanlov Telegramda ochiladigan matnni tayyorlaydi: uni toʻliq koʻrasiz va oʻzingiz yuborasiz. Keyingi yozishmalar Telegram qoidalariga boʻysunadi.",
     en: "The site does not store messages. The form and your selection prepare a text that opens in Telegram, where you see it in full and send it yourself. The conversation then follows Telegram’s terms.",
   },
   browser: {

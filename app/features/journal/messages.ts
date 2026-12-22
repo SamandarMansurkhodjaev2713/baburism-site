@@ -22,7 +22,7 @@ export const journalMessages = {
   },
   pageIntro: {
     ru: "Опубликованные интервью о творчестве, свободе и работе с культурной памятью.",
-    uz: "Ijod, erkinlik va madaniy xotira bilan ishlash haqidagi chop etilgan intervyular.",
+    uz: "Ijod, erkinlik va madaniy xotira bilan ishlash haqidagi eʼlon qilingan intervyular.",
     en: "Published interviews on creativity, freedom and working with cultural memory.",
   },
   topic: { ru: "Рубрика", uz: "Rukn", en: "Topic" },

@@ -36,7 +36,7 @@ export const catalogueMessages = {
   filters: { ru: "Фильтры", uz: "Filtrlar", en: "Filters" },
   allObjects: { ru: "Все предметы", uz: "Barcha buyumlar", en: "All objects" },
   activeFilters: { ru: "Выбранные фильтры", uz: "Tanlangan filtrlar", en: "Active filters" },
-  upTo: { ru: "До", uz: "Gacha", en: "Up to" },
+  upTo: { ru: "До", uz: "Koʻpi bilan", en: "Up to" },
   clearAll: { ru: "Сбросить всё", uz: "Barchasini tozalash", en: "Clear all" },
   sortNote: {
     ru: "Цены упорядочены внутри каждой валюты, без пересчёта.",
@@ -46,7 +46,7 @@ export const catalogueMessages = {
   storageUnavailable: {
     ru: "Чтобы сохранить подборку, скопируйте её ссылку: браузер не сохраняет избранное.",
     uz: "Brauzer tanlovni saqlamaydi. Uni saqlash uchun havolasini nusxalang.",
-    en: "This browser cannot keep favorites. Copy your selection link to save it.",
+    en: "This browser cannot keep favourites. Copy your selection link to save it.",
   },
   savedLimit: {
     ru: "В подборке уже 40 предметов. Удалите один, чтобы сохранить новый.",

@@ -57,7 +57,7 @@ export const INTERVIEWS: readonly Interview[] = [
     summary: {
       ru: "О свободе, учителях и личных принципах художника.",
       uz: "Erkinlik, ustozlar va rassomning shaxsiy tamoyillari haqida.",
-      en: "On freedom, teachers and the artist's personal principles.",
+      en: "On freedom, teachers and the artist’s personal principles.",
     },
     image: "art/keeping-balance.jpg",
     imageFocus: "49% 50%",

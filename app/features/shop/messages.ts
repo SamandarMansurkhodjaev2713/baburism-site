@@ -5,11 +5,11 @@ export const shopMessages = {
   removeFromFavorites: {
     ru: "Удалить из избранного",
     uz: "Saralanganlardan oʻchirish",
-    en: "Remove from favorites",
+    en: "Remove from favourites",
   },
-  saveToFavorites: { ru: "В избранное", uz: "Saralanganlarga", en: "Save to favorites" },
+  saveToFavorites: { ru: "В избранное", uz: "Saralanganlarga", en: "Save to favourites" },
   unavailable: { ru: "Нет в наличии", uz: "Mavjud emas", en: "Unavailable" },
-  after: { ru: "По мотивам", uz: "Asosida", en: "After" },
+  after: { ru: "По мотивам", uz: "Asar asosida:", en: "After" },
   variant: { ru: "Вариант предмета", uz: "Buyum varianti", en: "Object option" },
   chooseVariant: { ru: "Выберите вариант", uz: "Variantni tanlang", en: "Choose an option" },
   variantUnavailable: { ru: "нет в наличии", uz: "mavjud emas", en: "unavailable" },
@@ -76,8 +76,8 @@ export const productMessages = {
     uz: "Mavjudligi soʻrov asosida aniqlanadi",
     en: "Availability on request",
   },
-  saved: { ru: "В избранном", uz: "Saralanganlarda", en: "Saved to favorites" },
-  save: { ru: "Сохранить в избранное", uz: "Saralanganlarga saqlash", en: "Save to favorites" },
+  saved: { ru: "В избранном", uz: "Saralanganlarda", en: "Saved to favourites" },
+  save: { ru: "Сохранить в избранное", uz: "Saralanganlarga saqlash", en: "Save to favourites" },
   savedLimit: {
     ru: "В избранном уже 40 предметов.",
     uz: "Saralanganlarda 40 ta buyum bor.",
@@ -120,23 +120,23 @@ export const favoritesMessages = {
   invalidLinkHelp: {
     ru: "Попросите отправить её ещё раз. Ваше избранное сохранено.",
     uz: "Havolani qayta yuborishni soʻrang. Sizning tanlovingiz saqlangan.",
-    en: "Ask for the link again. Your favorites are still saved.",
+    en: "Ask for the link again. Your favourites are still saved.",
   },
-  myFavorites: { ru: "Моё избранное", uz: "Mening tanlovim", en: "My favorites" },
+  myFavorites: { ru: "Моё избранное", uz: "Mening tanlovim", en: "My favourites" },
   loading: { ru: "Загрузка подборки…", uz: "Tanlov yuklanmoqda…", en: "Loading your selection…" },
   selectAll: { ru: "Выбрать всё", uz: "Barchasini tanlash", en: "Select all" },
   selected: { ru: "Выбрано", uz: "Tanlangan", en: "Selected" },
-  savedSelection: { ru: "Сохранено в избранном", uz: "Saralanganlarga saqlandi", en: "Saved to favorites" },
+  savedSelection: { ru: "Сохранено в избранном", uz: "Saralanganlarga saqlandi", en: "Saved to favourites" },
   saveSelection: { ru: "Сохранить подборку", uz: "Tanlovni saqlash", en: "Save selection" },
   mergeLimit: {
     ru: "В избранное помещается 40 предметов. Удалите часть из своего списка, чтобы сохранить эту подборку целиком.",
     uz: "Saralanganlarga 40 ta buyum sigʻadi. Tanlovni toʻliq saqlash uchun roʻyxatingizdan ayrimlarini oʻchiring.",
-    en: "Favorites hold up to 40 objects. Remove some saved objects to save this entire selection.",
+    en: "Favourites hold up to 40 objects. Remove some saved objects to save this entire selection.",
   },
   storageUnavailable: {
     ru: "Избранное не сохраняется в этом браузере. Скопируйте ссылку на подборку.",
     uz: "Bu brauzer tanlovni saqlamaydi. Tanlov havolasini nusxalang.",
-    en: "This browser cannot persist favorites. Copy the selection link.",
+    en: "This browser cannot persist favourites. Copy the selection link.",
   },
   select: { ru: "Выбрать", uz: "Tanlash", en: "Select" },
   unavailableNow: {
@@ -147,7 +147,7 @@ export const favoritesMessages = {
   remove: { ru: "Удалить", uz: "Oʻchirish", en: "Remove" },
   noLongerPublished: {
     ru: "Предмет больше не опубликован",
-    uz: "Buyum endi eʼlon qilinmagan",
+    uz: "Buyum endi saytda mavjud emas",
     en: "This object is no longer published",
   },
   removeToContinue: {

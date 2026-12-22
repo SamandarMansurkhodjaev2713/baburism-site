@@ -12,7 +12,7 @@ export const homeMessages = {
     uz: "Bobur Ismoilov asarlari va uning badiiy olamini davom ettiruvchi buyumlar.",
     en: "Artworks by Bobur Ismoilov and objects that continue his artistic world.",
   },
-  heroEyebrow: { ru: "Пространство художника", uz: "Rassom makoni", en: "The artist's space" },
+  heroEyebrow: { ru: "Пространство художника", uz: "Rassom makoni", en: "The artist’s space" },
   heroMobileDescription: {
     ru: "Живопись, предметы и встречи с искусством.",
     uz: "Rangtasvir, buyumlar va sanʼat bilan uchrashuvlar.",
@@ -53,7 +53,7 @@ export const homeMessages = {
   ribbonTitle: { ru: "Выбор Boburism", uz: "Boburism tanlovi", en: "The Boburism edit" },
   ribbonLead: {
     ru: "Картины и предметы в одном ритме. Собираем созвучия, к которым хочется возвращаться.",
-    uz: "Bir ritmdagi kartinalar va buyumlar. Qayta-qayta qaytishni istaydigan uygʻunliklarni jamlaymiz.",
+    uz: "Bir ritmdagi kartinalar va buyumlar. Yana va yana qaytgingiz keladigan uygʻunliklarni jamlaymiz.",
     en: "Paintings and objects in one rhythm. A collection of affinities to return to.",
   },
   spacePlates: { ru: "Тарелки с картинами", uz: "Kartinali likopchalar", en: "Plates with paintings" },

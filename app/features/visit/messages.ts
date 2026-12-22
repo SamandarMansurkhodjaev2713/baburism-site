@@ -65,7 +65,7 @@ export const contactMessages = {
   details: { ru: "Подробнее", uz: "Batafsil", en: "Details" },
   privacyNewTab: {
     ru: "Политика конфиденциальности, откроется в новой вкладке",
-    uz: "Maxfiylik siyosati, yangi oynada ochiladi",
+    uz: "Maxfiylik siyosati, yangi varaqda ochiladi",
     en: "Privacy information, opens in a new tab",
   },
   sentTitle: { ru: "Сообщение готово", uz: "Xabar tayyor", en: "Your message is ready" },

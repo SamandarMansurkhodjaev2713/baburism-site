@@ -34,7 +34,7 @@ export function SiteFooter({ onLanguageChange }: { onLanguageChange: (locale: Lo
         </p>
         <div className="footer-nav">
           <SiteLink to="about">{t(common.about)}</SiteLink>
-          <SiteLink to="catalog">{t(common.catalogueNav)}</SiteLink>
+          <SiteLink to="catalog">{t(common.catalogue)}</SiteLink>
           <SiteLink to="works">{t(common.works)}</SiteLink>
           <SiteLink to="journal">{t(common.journal)}</SiteLink>
           <SiteLink to="visit">{t(common.visit)}</SiteLink>

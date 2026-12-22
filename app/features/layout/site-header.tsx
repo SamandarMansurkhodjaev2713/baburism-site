@@ -29,7 +29,7 @@ export function SiteHeader({ languagePicker, onLanguageChange }: SiteHeaderProps
       </SiteLink>
       <nav aria-label={t(layoutMessages.mainNavigation)}>
         <SiteLink to="catalog" className="desktop-link">
-          {t(common.catalogueNav)}
+          {t(common.catalogue)}
         </SiteLink>
         <SiteLink to="visit" className="desktop-link header-visit">
           {t(common.visit)}

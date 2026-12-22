@@ -14,9 +14,7 @@ export const common = {
   works: { ru: "Произведения", uz: "Asarlar", en: "Artworks" },
   collection: { ru: "Коллекция", uz: "Kolleksiya", en: "Collection" },
   catalogue: { ru: "Каталог", uz: "Katalog", en: "Catalogue" },
-  /** The catalogue's name in the header and footer navigation. */
-  catalogueNav: { ru: "Каталог", uz: "Katalog", en: "Collection" },
-  favorites: { ru: "Избранное", uz: "Saralanganlar", en: "Favorites" },
+  favorites: { ru: "Избранное", uz: "Saralanganlar", en: "Favourites" },
   journal: { ru: "Журнал", uz: "Jurnal", en: "Journal" },
   program: { ru: "Программа", uz: "Dastur", en: "Programme" },
   visit: { ru: "Посетить", uz: "Tashrif", en: "Visit" },
@@ -34,7 +32,7 @@ export const common = {
   openSource: {
     ru: "Открыть на сайте издания",
     uz: "Nashr saytida ochish",
-    en: "Open on the publisher's website",
+    en: "Open on the publisher’s website",
   },
   allStories: { ru: "Все материалы", uz: "Barcha materiallar", en: "All stories" },
   openCatalogue: { ru: "Открыть каталог", uz: "Katalogni ochish", en: "Open catalogue" },

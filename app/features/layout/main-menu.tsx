@@ -41,7 +41,7 @@ const MENU: readonly MenuEntry[] = [
   {
     page: "journal",
     to: "journal",
-    label: layoutMessages.journalMenu,
+    label: common.journal,
     art: "chess",
     description: menuDescriptions.journal,
   },

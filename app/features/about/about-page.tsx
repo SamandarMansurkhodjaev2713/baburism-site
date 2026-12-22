@@ -64,9 +64,9 @@ const messages = {
     en: "From painting\nto object",
   },
   collectionBody: {
-    ru: "В основе предметной коллекции лежат произведения Бобура Исмоилова. У каждой вещи будет своя связь с картиной: через образ, цвет или деталь.",
-    uz: "Buyumlar kolleksiyasining asosida Bobur Ismoilov asarlari yotadi. Har bir buyum tasvir, rang yoki detal orqali kartina bilan oʻziga xos aloqaga ega boʻladi.",
-    en: "The collection begins with Bobur Ismoilov’s paintings. Each object will have its own connection to a work through an image, a colour or a detail.",
+    ru: "В основе предметной коллекции лежат произведения Бобура Исмоилова. У каждой вещи своя связь с картиной: через образ, цвет или деталь.",
+    uz: "Buyumlar kolleksiyasining asosida Bobur Ismoilov asarlari yotadi. Har bir buyum tasvir, rang yoki detal orqali kartina bilan oʻziga xos aloqaga ega.",
+    en: "The collection begins with Bobur Ismoilov’s paintings. Each object has its own connection to a work through an image, a colour or a detail.",
   },
   aboutCollection: {
     ru: "О предметной коллекции",
@@ -84,7 +84,7 @@ const messages = {
     uz: "Samimiy uchrashuvlar, intervyular va maʼruzalar makon gʻoyasining bir qismidir. Dastur tasdiqlangach, sanalar va ishtirokchilar eʼlon qilinadi.",
     en: "Small gatherings, interviews and talks are part of the vision for the space. Dates and participants will be published once the programme is confirmed.",
   },
-  readJournal: { ru: "Читать Journal", uz: "Journalni oʻqish", en: "Read the journal" },
+  readJournal: { ru: "Читать журнал", uz: "Jurnalni oʻqish", en: "Read the journal" },
 } as const satisfies Record<string, Localized>;
 
 function OpeningArt() {

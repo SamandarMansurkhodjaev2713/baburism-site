@@ -27,7 +27,7 @@ export function ArticlePage({ article }: { article: Article }) {
         <span className="arrow-back">
           <ArrowIcon />
         </span>
-        Journal
+        {t(common.journal)}
       </SiteLink>
       <h1 className="expressive">{title}</h1>
       <p className="article-topic">{t(TOPIC_NAMES[article.topic])}</p>
