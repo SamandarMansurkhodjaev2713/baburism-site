@@ -58,3 +58,8 @@ describe("getVideoEmbedUrl", () => {
     expect(getVideoEmbedUrl(input)).toBeNull();
   });
 });
+
+it("keeps emoji and repairs a truncated surrogate when composing Telegram links", () => {
+  const url = new URL(telegramChatUrl("boburism_shop", "🎨\ud800"));
+  expect(url.searchParams.get("text")).toBe("🎨�");
+});

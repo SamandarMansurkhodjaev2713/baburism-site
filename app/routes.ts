@@ -15,6 +15,7 @@ export default [
     route("journal/:slug", "routes/article.tsx"),
     route("visit", "routes/visit.tsx"),
     route("privacy", "routes/privacy.tsx"),
+    route("terms", "routes/terms.tsx"),
   ]),
   route("*", "routes/unmatched.tsx"),
 ] satisfies RouteConfig;

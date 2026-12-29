@@ -51,7 +51,7 @@ export const contactMessages = {
     uz: "Nima haqida suhbatlashmoqchisiz?",
     en: "What is on your mind?",
   },
-  submit: { ru: "Отправить сообщение", uz: "Xabar yuborish", en: "Send message" },
+  submit: { ru: "Открыть Telegram", uz: "Telegramni ochish", en: "Open Telegram" },
   consent: {
     ru: "Сообщение откроется в Telegram — проверьте его и отправьте сами. Сайт не сохраняет введённые данные.",
     uz: "Xabar Telegramda ochiladi — uni tekshirib, oʻzingiz yuboring. Sayt kiritilgan maʼlumotlarni saqlamaydi.",
@@ -70,9 +70,9 @@ export const contactMessages = {
   },
   sentTitle: { ru: "Сообщение готово", uz: "Xabar tayyor", en: "Your message is ready" },
   sentBody: {
-    ru: "Мы открыли чат Telegram с вашим текстом. Отправьте его там, и команда ответит.",
-    uz: "Matningiz bilan Telegram chatini ochdik. Uni oʻsha yerda yuboring, jamoa javob beradi.",
-    en: "We opened a Telegram chat with your text. Send it there and the team will reply.",
+    ru: "Проверьте и отправьте текст в Telegram. Если чат не открылся, воспользуйтесь ссылкой ниже.",
+    uz: "Telegramda matnni tekshirib yuboring. Chat ochilmasa, quyidagi havoladan foydalaning.",
+    en: "Review and send your message in Telegram. If the chat did not open, use the link below.",
   },
   writeAnother: { ru: "Написать ещё", uz: "Yana yozish", en: "Write another message" },
 } as const satisfies Record<string, Localized>;

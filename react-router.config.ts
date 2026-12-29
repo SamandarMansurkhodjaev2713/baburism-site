@@ -16,7 +16,7 @@ function contentSlugs(folder: string): string[] {
     .sort();
 }
 
-const SECTIONS = ["", "about", "catalog", "favorites", "works", "journal", "visit", "privacy"];
+const SECTIONS = ["", "about", "catalog", "favorites", "works", "journal", "visit", "privacy", "terms"];
 
 /** Every page is rendered to HTML at build time: the host serves plain files. */
 function prerenderPaths(): string[] {

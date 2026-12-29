@@ -21,7 +21,7 @@ const content = (folder) => {
     .map((file) => file.slice(0, -".json".length));
 };
 
-const SECTIONS = ["", "about", "catalog", "favorites", "works", "journal", "visit", "privacy"];
+const SECTIONS = ["", "about", "catalog", "favorites", "works", "journal", "visit", "privacy", "terms"];
 const expected = new Set([
   "",
   ...LOCALES.flatMap((language) =>
@@ -79,6 +79,19 @@ for (const route of actual) {
       canonical?.startsWith(siteConfig.origin + siteConfig.basePath),
       `${where}: canonical ignores the base path.`,
     );
+  }
+  for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    const path = decodeURIComponent(url.split(/[?#]/)[0].slice(siteConfig.basePath.length));
+    check(existsSync(join(OUTPUT_DIR, path)), `${where}: broken local link ${url}`);
+  }
+  if (parts) {
+    for (const page of ["privacy", "terms"]) {
+      check(
+        html.includes(`href="${siteConfig.basePath}${parts.language}/${page}"`) ||
+          html.includes(`href="${siteConfig.basePath}${parts.language}/${page}/"`),
+        `${where}: missing ${page} link`,
+      );
+    }
   }
   // Every root-relative URL must carry the base path, or it breaks when served from a sub-path.
   if (siteConfig.basePath !== "/") {

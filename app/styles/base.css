@@ -763,7 +763,7 @@ main {
   font-size: 13px;
   color: #b5a999;
 }
-.footer-bottom > a:hover,
+.footer-legal a:hover,
 .footer-nav > a:hover {
   color: #fff;
 }
@@ -1879,7 +1879,7 @@ main {
     gap: 18px;
     font-size: 12px;
   }
-  .footer-bottom > a {
+  .footer-legal a {
     text-align: right;
   }
   .footer-languages {
@@ -5963,3 +5963,11 @@ html {
     font-size: 14px;
   }
 }
+
+.footer-legal { display:flex;flex-wrap:wrap;gap:10px 24px;min-width:0;overflow-wrap:anywhere }
+.baburism .privacy-page h1 {overflow-wrap:anywhere; hyphens:auto;font-size:clamp(24px,6vw,64px)}
+@media(max-width: 900px){.footer-legal{flex-direction:column}}
+@media(max-width: 640px){.footer-legal{grid-column:1/-1;grid-row:2;align-items:flex-start}.footer-legal a{text-align:left}}
+.footer-bottom {flex-wrap:wrap}
+.privacy-page .article-body a {text-decoration:underline;text-underline-offset:0.2em;overflow-wrap:anywhere}
+.form-success .shop-copy textarea {max-width:100%}

@@ -1,3 +1,4 @@
+import { PAGE_TITLES } from "~/shared/routing/meta";
 import { settings } from "~/shared/content";
 import { BrandLogo } from "~/shared/ui/brand-logo";
 import { useHydrated } from "~/shared/hooks/use-hydrated";
@@ -65,7 +66,10 @@ export function SiteFooter({ onLanguageChange }: { onLanguageChange: (locale: Lo
       </div>
       <div className="footer-bottom">
         <span>© {year} Boburism</span>
-        <SiteLink to="privacy">{t(common.privacy)}</SiteLink>
+        <div className="footer-legal">
+          <SiteLink to="privacy">{t(common.privacy)}</SiteLink>
+          <SiteLink to="terms">{t(PAGE_TITLES.terms)}</SiteLink>
+        </div>
         <div className="footer-languages">
           {LOCALES.map((code) => (
             <button

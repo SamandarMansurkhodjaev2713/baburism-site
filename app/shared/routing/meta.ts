@@ -24,6 +24,7 @@ export const PAGE_TITLES = {
   journal: { ru: "Журнал", uz: "Jurnal", en: "Journal" },
   visit: { ru: "Посетить", uz: "Tashrif", en: "Visit" },
   privacy: { ru: "Конфиденциальность", uz: "Maxfiylik", en: "Privacy" },
+  terms: { ru: "Пользовательское соглашение", uz: "Foydalanuvchi kelishuvi", en: "Terms of use" },
   favorites: { ru: "Избранное", uz: "Saralanganlar", en: "Favourites" },
 } as const satisfies Record<string, Localized>;
 

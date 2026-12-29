@@ -28,6 +28,6 @@ export const siteConfig = {
   /** The same prefix as a router basename: no trailing slash except for the domain root. */
   routerBasename: basePath === "/" ? "/" : basePath.replace(/\/$/, ""),
   /** Absolute origin used for canonical, Open Graph and sitemap URLs, e.g. `https://user.github.io`. */
-  origin: normalizeOrigin(process.env.SITE_ORIGIN),
+  origin: normalizeOrigin(process.env.SITE_ORIGIN).replace(/^http:\/\/boburism\.uz$/, "https://boburism.uz"),
   buildYear: new Date().getFullYear(),
 };

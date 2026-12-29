@@ -1,3 +1,6 @@
+import { useHydrated } from "~/shared/hooks/use-hydrated";
+import { CopyButton } from "../shop/copy-button";
+import { shopMessages } from "../shop/messages";
 import { useRef, useState, type FormEvent } from "react";
 import { settings } from "~/shared/content";
 import { telegramChatUrl, telegramUsername } from "~/shared/content/telegram";
@@ -14,7 +17,8 @@ type ContactFormProps = {
   subjectReference?: string;
 };
 
-type Status = { state: "editing"; error: string } | { state: "sent" };
+type Status =
+  { state: "editing"; error: string } | { state: "ready"; text: string; url: string; manual: boolean };
 
 function readDraft(form: HTMLFormElement): ContactDraft {
   const data = new FormData(form);
@@ -31,6 +35,7 @@ function readDraft(form: HTMLFormElement): ContactDraft {
  */
 export function ContactForm({ subject = "", subjectReference = "" }: ContactFormProps) {
   const { locale, t } = useLocale();
+  const hydrated = useHydrated();
   const recipient = telegramUsername(settings.salesTelegram);
   const [status, setStatus] = useState<Status>({ state: "editing", error: "" });
   const successRef = useRef<HTMLDivElement>(null);
@@ -47,20 +52,35 @@ export function ContactForm({ subject = "", subjectReference = "" }: ContactForm
       return;
     }
     const fullSubject = subject + (subjectReference ? ` [${subjectReference}]` : "");
-    window.open(
-      telegramChatUrl(recipient, composeContactMessage(draft, locale, fullSubject)),
-      "_blank",
-      "noopener",
-    );
-    setStatus({ state: "sent" });
+    const text = composeContactMessage(draft, locale, fullSubject);
+    const link = telegramChatUrl(recipient, text);
+    const manual = text.length > 3500 || link.length > 7800;
+    const url = manual ? `https://t.me/${recipient}` : link;
+    if (!manual) window.open(url, "_blank", "noopener,noreferrer");
+    setStatus({ state: "ready", text, url, manual });
     requestAnimationFrame(() => successRef.current?.focus());
   };
 
-  if (status.state === "sent") {
+  if (status.state === "ready") {
     return (
       <div className="form-success" role="status" tabIndex={-1} ref={successRef}>
         <h3>{t(contactMessages.sentTitle)}</h3>
-        <p>{t(contactMessages.sentBody)}</p>
+        <p>
+          {status.manual
+            ? t({
+                ru: "Текст слишком длинный для ссылки. Скопируйте его и вставьте в чат Telegram.",
+                uz: "Matn havola uchun juda uzun. Uni nusxalab, Telegram chatiga joylang.",
+                en: "This message is too long for a link. Copy it and paste it into the Telegram chat.",
+              })
+            : t(contactMessages.sentBody)}
+        </p>
+        <CopyButton value={status.text}>{t(shopMessages.copyDraft)}</CopyButton>
+        <p>
+          <a href={status.url} rel="noopener noreferrer" target="_blank" className="action-link">
+            {t(contactMessages.submit)}
+            <ArrowIcon />
+          </a>
+        </p>
         <button className="text-link" onClick={() => setStatus({ state: "editing", error: "" })}>
           {t(contactMessages.writeAnother)}
           <ArrowIcon />
@@ -70,7 +90,7 @@ export function ContactForm({ subject = "", subjectReference = "" }: ContactForm
   }
 
   return (
-    <form className="contact-form" onSubmit={submit}>
+    <form method="post" className="contact-form" onSubmit={submit}>
       <h2 className="expressive form-title">
         {t(subject ? contactMessages.aboutObject : contactMessages.startConversation)}
       </h2>
@@ -127,7 +147,7 @@ export function ContactForm({ subject = "", subjectReference = "" }: ContactForm
             {t(contactMessages.details)}
           </a>
         </p>
-        <button className="button button-dark" disabled={!recipient}>
+        <button className="button button-dark" disabled={!recipient || !hydrated}>
           {t(contactMessages.submit)}
           <ArrowIcon />
         </button>

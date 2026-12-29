@@ -29,6 +29,8 @@ type Entry = {
 };
 
 const config = parse(readFileSync("public/admin/config.yml", "utf8")) as {
+  site_url: string;
+  backend: { repo: string; branch: string; auth_type: string; base_url: string };
   collections: Entry[];
   singletons: Entry[];
 };
@@ -89,5 +91,15 @@ describe("editor config", () => {
     expect(values(articles, "topic")).toEqual([...ARTICLE_TOPICS]);
     expect(values(products, "sourceArtwork")?.sort()).toEqual([...ARTWORK_SLUGS].sort());
     expect(values(settings, "curatedArtworks")?.sort()).toEqual([...ARTWORK_SLUGS].sort());
+  });
+});
+
+it("connects the production editor to Boburism and its login service", () => {
+  expect(config.site_url).toBe("https://boburism.uz/");
+  expect(config.backend).toMatchObject({
+    repo: "SamandarMansurkhodjaev2713/baburism-site",
+    branch: "main",
+    auth_type: "additions",
+    base_url: "https://boburism-login.sam4k27.workers.dev",
   });
 });

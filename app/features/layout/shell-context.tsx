@@ -24,7 +24,8 @@ export type PageId =
   | "product"
   | "journal"
   | "visit"
-  | "privacy";
+  | "privacy"
+  | "terms";
 
 export type LightboxImage = { src: string; title: string };
 

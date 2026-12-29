@@ -10,7 +10,7 @@ backend:
 
 app_title: "Boburism"
 logo: { src: ../favicon.svg, show_in_header: true }
-site_url: https://samandarmansurkhodjaev2713.github.io/baburism-site/
+site_url: https://boburism.uz/
 
 media_folder: public/uploads
 public_folder: /uploads

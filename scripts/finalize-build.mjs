@@ -85,7 +85,7 @@ function contentSecurityPolicy(html) {
     "frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.openstreetmap.org",
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'self'",
+    "form-action 'none'",
   ].join("; ");
 }
 

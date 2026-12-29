@@ -25,5 +25,5 @@ export function telegramUsername(value: string | undefined): string | null {
 
 /** A link that opens a chat with the account and pre-fills (but never sends) the message. */
 export function telegramChatUrl(username: string, text: string): string {
-  return `https://t.me/${username}?text=${encodeURIComponent(text)}`;
+  return `https://t.me/${username}?text=${encodeURIComponent(text.replace(/[\uD800-\uDFFF]/gu, "�"))}`;
 }

@@ -48,7 +48,7 @@ export function getSnapshot(): SavedSnapshot {
 export function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   const fromOtherTab = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY) listener();
+    if (event.key === null || event.key === STORAGE_KEY) listener();
   };
   window.addEventListener("storage", fromOtherTab);
   return () => {
