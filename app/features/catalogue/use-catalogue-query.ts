@@ -12,7 +12,12 @@ const SEARCH_DEBOUNCE_MS = 250;
  */
 export function useCatalogueQuery() {
   const [params, setParams] = useUrlSearchParams();
-  const urlQuery = parseCatalogueQuery(params);
+  // Router transitions can finish after the next input event. Keep the latest
+  // filters visible synchronously until the URL catches up.
+  const [pending, setPending] = useState<{ from: string; query: CatalogueQuery } | null>(null);
+  const key = params.toString();
+  if (pending && pending.from !== key) setPending(null);
+  const urlQuery = pending?.from === key ? pending.query : parseCatalogueQuery(params);
   const [search, setSearch] = useState(urlQuery.search);
   const [sync, setSync] = useState({ seen: urlQuery.search, written: urlQuery.search });
 
@@ -39,6 +44,7 @@ export function useCatalogueQuery() {
       setSearch(patch.search);
       setSync((current) => ({ ...current, written: next.search }));
     }
+    setPending({ from: key, query: next });
     setParams(writeCatalogueQuery(next, params));
   };
 
