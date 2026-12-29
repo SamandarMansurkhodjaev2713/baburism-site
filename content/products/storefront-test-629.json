@@ -1,0 +1,19 @@
+{
+  "title": {
+    "ru": "Тест витрины 629",
+    "uz": "Vitrina sinovi 629",
+    "en": "Storefront test 629"
+  },
+  "image": "/products/notebook.jpg",
+  "category": "objects",
+  "currency": "UZS",
+  "stock": "sold",
+  "hidden": false,
+  "curated": false,
+  "description": {
+    "ru": "Тестовая карточка. Не продаётся.",
+    "uz": "Sinov kartochkasi. Sotilmaydi.",
+    "en": "Test listing. Not for sale."
+  },
+  "publishedAt": "2026-12-29"
+}
