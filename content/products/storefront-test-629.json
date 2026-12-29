@@ -1,8 +1,8 @@
 {
   "title": {
-    "ru": "Тест витрины 629",
-    "uz": "Vitrina sinovi 629",
-    "en": "Storefront test 629"
+    "ru": "Тест витрины 629 — обновлено",
+    "uz": "Vitrina sinovi 629 — yangilandi",
+    "en": "Storefront test 629 — updated"
   },
   "image": "/products/notebook.jpg",
   "category": "objects",
@@ -11,9 +11,9 @@
   "hidden": false,
   "curated": false,
   "description": {
-    "ru": "Тестовая карточка. Не продаётся.",
-    "uz": "Sinov kartochkasi. Sotilmaydi.",
-    "en": "Test listing. Not for sale."
+    "ru": "Вторая версия. Не продаётся.",
+    "uz": "Ikkinchi versiya. Sotilmaydi.",
+    "en": "Second version. Not for sale."
   },
   "publishedAt": "2026-12-29"
 }
